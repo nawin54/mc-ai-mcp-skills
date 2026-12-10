@@ -51,11 +51,18 @@ interior `41×21`; `21 = 3 + 2×9` ✓; `cols = floor(41/10) = 4` ✓;
 | `columns_per_row` | 4 |
 | `ops_count` | 96 |
 | `height` | 26 (5×5 + 1 roof) |
-| `blocks_estimate` | 12466 with `door.h:3` (12472 with the default h:2) |
+| `blocks_estimate` | 12426 with `door.h:3` (12472 with the default h:2) |
 
 The `door.h:3` is deliberate: plan_layout's door base row is the slab row,
 so h:2 leaves a one-row crawl slot. h:3 gives the standard 2-block walkable
-opening. Door lands at x = 196 + 21 = 217, front wall at z = 196.
+opening; it also carves 46 more cells (1 front + 40 corridor + 5 stair
+doors), hence 12426. Door lands at x = 196 + 21 = 217, front wall at
+z = 196.
+
+Planner v1 limits (verified in T-074): the door is centered on the facade —
+shift the origin or rebuild the front wall by hand if the 1/3 rule matters;
+`materials.window` carves openings but places no glass (add it in polish);
+floor 1 counts as guest rooms (there is no lobby contract).
 
 If the reply is `{ok:false, code:"fit"}`: apply the numeric `suggestions`
 (usually `room_dz` or `footprint_dz`), rerun the dry run. Never force values.

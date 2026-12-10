@@ -19,7 +19,7 @@ session_start { "name": "harbor-cottage", "origin": [192,63,192], "rotation": 0,
 
 **Plan** — 15×15 footprint at x/z 200..214, door at the 1/3 line, windows on
 a 3-ish rhythm, gable roof, path + two lantern posts. Ops as in
-`recipes/house.md` Step 1 (11 ops) and Step 3 (roof/door, 11 ops).
+`recipes/house.md` Step 1 (11 ops) and Step 3 (roof/door, 12 ops).
 
 **Apply / verify**
 
@@ -55,8 +55,9 @@ plan_layout { "origin": [196,60,196], "footprint": { "dx": 43, "dz": 23 },
 ```
 
 Expected summary: `rooms_per_floor 7`, `total_rooms 35`, `ops_count 96`,
-`height 26`, `blocks_estimate 12466` (door h:3; 12472 with default h:2).
-On `ok:false code:"fit"` apply `suggestions` and rerun — never force params.
+`height 26`, `blocks_estimate 12426` (door h:3; 12472 with default h:2 —
+the walkable door carves 46 more cells). On `ok:false code:"fit"` apply
+`suggestions` and rerun — never force params.
 
 **Apply** — either `apply:true` + `session_id` on the same call, or replay
 `reply.ops` through `apply_ops` (96 ops, under the 256 limit):
@@ -73,7 +74,8 @@ concierge armor stand, one framed map (see `recipes/hotel-5f.md` Step 4).
 
 **Checks**
 - `scan_region` palette: white_concrete, smooth_stone, quartz_block, glass.
-- `get_block [217,60,196]` = air (door base hole at the slab row).
+- `get_block [217,61,196]` = air (first walkable door row; the slab row 60 is
+  the threshold block below it).
 - `get_block [217,60,195]` = quartz_block (entrance step band).
 - Entity budget after polish: 2 (< 512).
 
@@ -112,7 +114,7 @@ verify_plan { "session_id": "<id>", "expected": { "cells": [
 
 | Build | apply_ops calls | ops total | set_block (quota) | entities |
 |---|---|---|---|---|
-| Cottage | 3 | ~25 | 8–14 (door 2, posts 2, shutters 4–10) | 2 |
+| Cottage | 3 | 31 | 22 (door 2, posts 4, shutters 16) | 2 |
 | Hotel | 2 | 102 (96 + 6 polish) | 4 | 2 |
 | Tower | 1 | 34 | 6 (door 2, lanterns 4) | 1 |
 

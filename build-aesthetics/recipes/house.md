@@ -145,7 +145,7 @@ spawn_armor_stand { "session_id": "<id>", "pos": [209,65,210], "arms": true,
 
 One lantern post mirrors on x=208 (add the same two `set_block` entries).
 Shutters repeat on both sides of each window — budget them (2 per window,
-6 windows = 12 `set_block` calls, still far under the 512 quota).
+8 windows = 16 `set_block` calls, still far under the 512 quota).
 
 ## Step 5 — Final evidence
 
