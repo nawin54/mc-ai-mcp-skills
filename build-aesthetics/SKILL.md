@@ -7,7 +7,8 @@ description: Playbook for AI agents building Minecraft structures that read as h
 
 A build playbook for the mc-ai-mcp server (**30 tools, v0.12.1**). Humans
 build in passes; so do you. Rough massing, verify, detail, polish — never one
-perfect pass from nothing.
+perfect pass from nothing. All rules here were measured on live gates; the
+numbers and tool-choice rationale live in `references/real-runs.md`.
 
 ## When to use
 
@@ -53,7 +54,9 @@ never invent a tool.
 - **Shared site numbers** (every recipe uses these): ground top y=63, site
   row 64, floor top 64, feet 65, wall base 65, door rows 65–66, windows
   66–67, ceiling 69. `plan_layout` walls share the slab row instead — use
-  `door:{w:1,h:3}` with `floor_height:5`.
+  `door:{w:1,h:3}` with `floor_height:5`. The planner centers its door and
+  carves glassless openings: shift the origin for an off-center entrance,
+  add glass in the polish wave.
 - **Never guess ids** — `search_registry {kind:"block"|"entity"}` first.
   Bedrock v0.12.1 ignores `fill_box.holes`; carve with air fills after.
 
@@ -63,6 +66,7 @@ never invent a tool.
 |---|---|
 | [references/workflow-loop.md](references/workflow-loop.md) | always — phases, shared numbers, budgets, error recovery, adapter gaps |
 | [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 30 tools grouped by job |
+| [references/real-runs.md](references/real-runs.md) | measured gate numbers, TEST_3 lessons, decision flow (task → tool) |
 | [references/composition.md](references/composition.md) | massing, silhouette, sightlines, scale |
 | [references/proportions.md](references/proportions.md) | vertical stack, plan_layout fit rules, worked fixture |
 | [references/palette.md](references/palette.md) | materials, three ready palettes, state blocks |

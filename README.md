@@ -28,6 +28,7 @@ build-aesthetics/
 ├── references/
 │   ├── workflow-loop.md         # phases, shared site numbers, budgets, adapters
 │   ├── tool-map.md              # all 30 tools grouped by job, key params
+│   ├── real-runs.md             # measured gate numbers, TEST_3 lessons, decision flow
 │   ├── composition.md           # silhouette, massing, sightlines, scale
 │   ├── proportions.md           # vertical stack + plan_layout fit rules
 │   ├── palette.md               # 3–5 base + 1 accent, ready palettes, states
@@ -48,11 +49,15 @@ build-aesthetics/
   If a newer release adds tools, check the live tool list before relying on
   anything not documented in `references/tool-map.md`.
 - Bedrock notes: `fill_box.holes` is ignored (carve air afterwards),
-  `scan_region`/`verify_plan` are best-effort (`read_deep=false`), item
-  frames spawn empty. Paper is the reference adapter.
+  `scan_region`/`verify_plan` are best-effort (`read_deep=false`),
+  `search_registry` returns a static best-effort list (`registry_search=false`),
+  item frames spawn empty. Paper is the reference adapter.
 - Recipes assume the shared site numbers in
   `references/workflow-loop.md`; change them there first if your world pad
   differs.
+- The measured evidence behind the rules (gate numbers, tool-choice
+  decision flow, manual-build lessons) is in
+  `references/real-runs.md`.
 
 ## License
 
