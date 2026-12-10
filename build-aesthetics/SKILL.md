@@ -5,7 +5,7 @@ description: Playbook for AI agents building Minecraft structures that read as h
 
 # build-aesthetics — make AI builds read as human-built
 
-A build playbook for the mc-ai-mcp server (**30 tools, v0.12.1**). Humans
+A build playbook for the mc-ai-mcp server (**40 tools, v0.13.0+**). Humans
 build in passes; so do you. Rough massing, verify, detail, polish — never one
 perfect pass from nothing. All rules here were measured on live gates; the
 numbers and tool-choice rationale live in `references/real-runs.md`.
@@ -19,7 +19,7 @@ numbers and tool-choice rationale live in `references/real-runs.md`.
 - Choosing materials, lighting, paths, or foliage around a structure.
 
 Not for: redstone, command blocks, terrain generators, or non-mc-ai-mcp tool
-sets. Only the 30 tools documented in `references/tool-map.md` are real —
+sets. Only the 40 tools documented in `references/tool-map.md` are real —
 never invent a tool.
 
 ## The loop (always in this order)
@@ -32,7 +32,9 @@ never invent a tool.
    hand for everything else. No detail blocks yet.
 3. **Apply** — one `apply_ops` call per phase (1–256 ops); engine order.
 4. **Verify** — `verify_plan` with the same ops (ids only, states ignored);
-   `scan_region`/`get_block` for spot checks. PASS before detailing.
+   `scan_region`/`get_block` for spot checks, plus `find_blocks` /
+   `get_entities` / `get_biome` (v0.13.0) for targeted checks. PASS before
+   detailing.
 5. **Detail** — state blocks (stairs, slabs, trapdoors, buttons, banners),
    then entities (`spawn_armor_stand`, `spawn_item_frame`, `spawn_display`,
    `summon_mob`). One vignette per room.
@@ -60,12 +62,25 @@ never invent a tool.
 - **Never guess ids** — `search_registry {kind:"block"|"entity"}` first.
   Bedrock v0.12.1 ignores `fill_box.holes`; carve with air fills after.
 
+## Version notes
+
+- **v0.13.0+ (this file)** — all 40 tools in `references/tool-map.md`: 34
+  core tools plus deep reads (`find_blocks`, `get_entities`, `get_biome`),
+  `build_guide`, and six opt-in actions. The loop and all budgets below are
+  unchanged from v0.12.1.
+- **v0.12.1** — the 30-tool subset: everything in the loop works except the
+  deep reads, `build_guide`, and the actions. Tool map groups are the same;
+  skip the v0.13.0 sections.
+- **Actions are opt-in** — off by default (`enable-actions=false` →
+  `actions_disabled`), one INFO audit line per call. Never call them as part
+  of a build or without explicit owner permission.
+
 ## File map — read what the task needs
 
 | File | Read when |
 |---|---|
 | [references/workflow-loop.md](references/workflow-loop.md) | always — phases, shared numbers, budgets, error recovery, adapter gaps |
-| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 30 tools grouped by job |
+| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 40 tools grouped by job |
 | [references/real-runs.md](references/real-runs.md) | measured gate numbers, TEST_3 lessons, decision flow (task → tool) |
 | [references/composition.md](references/composition.md) | massing, silhouette, sightlines, scale |
 | [references/proportions.md](references/proportions.md) | vertical stack, plan_layout fit rules, worked fixture |

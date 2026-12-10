@@ -1,10 +1,11 @@
 # Real runs — measured evidence behind this playbook
 
 Every number below comes from a live gate against Paper 1.21.11 with the
-embedded MCP server (v0.12.1), run on 2026-12-10 in the `mc-ai-mcp` repo.
-Coordinates are synthetic harness origins (e.g. `[0,100,0]`); no player
-names, tokens, or real player coordinates appear here. Read this file when
-you want the evidence for a rule, or when choosing between tools.
+embedded MCP server, run on 2026-12-10/11 in the `mc-ai-mcp` repo (cases
+1–7 on v0.12.1; cases 8–9 on v0.13.0 pre-release branches). Coordinates are
+synthetic harness origins (e.g. `[0,100,0]`); no player names, tokens, or
+real player coordinates appear here. Read this file when you want the
+evidence for a rule, or when choosing between tools.
 
 Raw evidence (repo root `mc-ai-mcp`):
 
@@ -16,6 +17,9 @@ Raw evidence (repo root `mc-ai-mcp`):
 | T-074 `plan_layout` | `.gate/t074-live/RESULTS.md`, `e2e-run1.log` |
 | T-075 deep reads | `.gate/t075-live/RESULTS.md`, `results.json` |
 | T-076 `search_registry` | `.gate/t076-live/e2e-run1.log` |
+| T-069 deep reads R2 (`find_blocks`/`get_entities`/`get_biome`) | `.gate/t069-live/RESULTS.md`, `results.json` |
+| T-078 plan preview + accept/cancel | `.gate/t078-live/RESULTS.md`, `results.json` |
+| T-070 opt-in actions live gate | pending — next release (unit/contract tests only on `feat/t070`; no `.gate/t070-live` yet) |
 | Manual 5F hotel | `TEST_3.md` (repo root) |
 | Release summary | `docs/releases/v0.12.1.md` |
 
@@ -152,6 +156,52 @@ The manual run did deliver the full structure (32 rooms, 3-wide corridor,
 5×5 stair core, restaurant tables, 3-wide entrance + path) — the gaps were
 process gaps (turns, verification, detail), not tool gaps.
 
+## Case 8 — deep reads R2: `find_blocks` / `get_entities` / `get_biome` (T-069)
+
+Same Paper rig, `tools/list` = 33 on that branch; session caps advertised
+`read_map=true`, `read_entities=true`. Built a floor + wall with one
+`apply_ops` (3 ops), then read it back target-first:
+
+| Call | Result |
+|---|---|
+| `find_blocks` stone_bricks | total=32, 32 positions, `truncated=false`, sample `[0,101,0]` |
+| `find_blocks` stone | total=257, **positions=256 (cap), truncated=true** — `total` still counts every match |
+| `get_entities` (extent) | cow + armor_stand with type/uuid/pos, uuid non-empty |
+| `get_entities` (1×2×1 box) | only the cows in that box; armor_stand excluded |
+| `get_biome` | `minecraft:snowy_taiga` (the actual world biome), counts top matches dominant, sampled=256 |
+
+Live defects found and fixed on the gate branch: Paper unloads chunks when
+no players are online, so `get_entities` now loads the box's chunks before
+scanning; `org.bukkit.block.Biome` is an interface on 1.21.3+, so `get_biome`
+resolves the key reflectively. Lessons: narrow the box when `truncated` is
+true; entity and biome reads are server-side facts, not screenshot guesses.
+
+## Case 9 — plan preview + Accept/Cancel gate (T-078)
+
+Direct-AI plans go through a preview gate before anything is queued:
+`/aibuild plan` renders ops + bbox + palette, builds nothing, and needs an
+explicit `plan accept` (or `[ACCEPT]` button for players); `plan cancel`
+discards it. Gate PASS, 17 checks, `tools/list` = 33 unchanged:
+
+| Check | Result |
+|---|---|
+| Stub 2-op plan (same preview → accept → router → queue code path) | preview `plan ready - 2 ops - bbox 28,78,28..29,79,29 (2x2x2)` + `palette: minecraft:gold_block x1, minecraft:stone x1` |
+| `plan cancel` | `plan cancelled - nothing was built`; a later accept → `no pending plan` |
+| `plan accept` | `building - queued 2, rejected 0`; the two cells verified in-world afterwards |
+| 60 s timeout | plan removed by timeout; accept at 66 s → `no pending plan`, zero queue entries |
+
+Honest limits (from the gate notes): clickable `[ACCEPT]/[CANCEL]` chat
+buttons are sent only to `Player` senders, so the live gate drove the
+console/RCON command fallback; owner-mismatch gating is unit-tested (no
+second player); a real-LLM run was not exercised (no model configured on the
+box — the stub injects through the same code path). Lesson for builders:
+inspect the preview (ops count, bbox, palette) before accepting — it is the
+cheapest place to catch a bad plan.
+
+The six opt-in actions (T-070) have unit/contract coverage on `feat/t070`
+(off by default, `actions_disabled`, one INFO audit line per call) but no
+live gate yet — their live evidence will be added in the next release.
+
 ## Decision flow — which tool, when
 
 | You need | Call | Why |
@@ -162,6 +212,10 @@ process gaps (turns, verification, detail), not tool gaps.
 | An id you are not sure of | `search_registry` | Verified catalog, paged, no session needed |
 | Box composition summary | `scan_region` | Palette + min/max height + water/lava |
 | One block + states | `get_block` | Spot checks; `null` = air/hole |
+| Every position of specific blocks | `find_blocks` | ≤16 ids; 256 positions + `total`/`truncated` |
+| Spawned entities / mobs | `get_entities` | ≤256 rows, type/uuid/pos; box optional |
+| Biome at the site | `get_biome` | Dominant + top-3 counts, per-column sample |
+| Remind yourself of the rules | `build_guide` | Six curated topics, no session needed |
 | Multi-floor hotel / inn / dorm | `plan_layout` (dry) | 96 ops + fit suggestions in ~20 ms |
 | Apply that plan | `plan_layout {apply:true}` or `apply_ops {ops:reply.ops}` | One call, extent-checked |
 | Straight wall with windows/door | `wall_run` | One call → one `fill_box`+holes op |
@@ -176,6 +230,7 @@ process gaps (turns, verification, detail), not tool gaps.
 | Verify a few cells | `verify_plan {cells}` | Cheaper than replaying a plan |
 | Undo a regression | `undo_last {ops:N}` | Per-op journal, 1–64 |
 | Decor | `spawn_armor_stand` / `spawn_item_frame` / `spawn_display` / `summon_mob` | 512 entities/session, tracked |
+| Server interaction (time, weather, player) | opt-in actions (v0.13.0) | Off by default; one INFO audit line; owner permission only |
 | Pause / cancel queue | `queue_control` | Cancel keeps the lock; close with `session_end` |
 | See it | `capture_view` | `ir` first; `topdown_png` costs vision tokens |
 | Finish | `session_end {keep_blocks:true}` | Keeps blocks, releases the footprint lock |
@@ -192,6 +247,10 @@ process gaps (turns, verification, detail), not tool gaps.
 | `verify_plan` completeness | 1,207 cells PASS; 1-cell tamper → 1 mismatch, 166 B | T-075 |
 | `scan_region` palette | stone=1024, stone_bricks=183, min_y 96 / max_y 99 | T-075 |
 | Registry `stairs` | 58 hits, 1,620 B; browser total 1,166 | T-076 |
+| `find_blocks` cap | 257 matches → 256 positions, `truncated=true`, `total=257` | T-069 |
+| `get_biome` sample | 256 columns, dominant + top-3 counts | T-069 |
+| Plan preview gate | 17 checks PASS; 60 s timeout auto-cancels | T-078 |
+| Opt-in actions | 6 tools (34→40); live gate pending next release | T-070 branch |
 | Hotel baseline | 237 calls / 34,240 blocks / 6.03 s; server 17.2% | T-071 |
 | Queue wait | p50 ≈21 ms, p90 ≈43 ms | T-071 |
 | Manual hotel | ~30–35 min, 128 calls → model >95% of wall | TEST_3, v0.12.1 notes |

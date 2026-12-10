@@ -60,8 +60,11 @@ Order matters and mirrors real construction:
 `verify_plan` with the SAME ops you just applied (ids only; states ignored).
 PASS → detail. FAIL → at most 10 mismatches `{pos, expected, actual}`; fix
 with one small `apply_ops` and re-verify. Spot-check one-off placements with
-`get_block`, and read large interiors with `scan_region`
-(`detail:"palette"` first, then `"height"`).
+`get_block`, read large interiors with `scan_region`
+(`detail:"palette"` first, then `"height"`), and use the v0.13.0 deep reads
+for targeted checks: `find_blocks` (every position of ≤16 ids, ≤256
+positions + total), `get_entities` (non-player entities, ≤256 rows),
+`get_biome` (dominant biome + top-3 counts).
 
 ## Phase 5 — Detail, then polish
 
@@ -71,6 +74,26 @@ with one small `apply_ops` and re-verify. Spot-check one-off placements with
   `undo_last` for regressions (reverts 1–64 ops step by step).
 - `capture_view` only at the start and at the end (`mode:"ir"` first; it is
   far cheaper than `topdown_png`). Between them, read with text tools.
+
+## Opt-in actions (v0.13.0) — never without owner permission
+
+Six action tools exist for server interaction, not construction. They are
+**off by default** (`enable-actions=false` → `actions_disabled`) and every
+call writes one INFO audit line (who / tool / args / result / ms). Use them
+only when the server owner explicitly asked for the effect — never to probe
+a server, and never as part of the build loop.
+
+| Goal | Example |
+|---|---|
+| Night pass for screenshots | `set_time {time:"night"}` (also `day`/`noon`/`midnight` or ticks 0–24000) |
+| Rain for a mood shot | `set_weather {weather:"rain", duration_s:600}` — clears itself afterwards |
+| Tell the owner a build finished | `send_message {player:"<name>", message:"…"}` ≤256 chars, private |
+| Bring the owner to inspect | `teleport_player {player:"<name>", pos:[x,y,z]}` |
+| Hand over a build item | `give_item {player:"<name>", item:"minecraft:diamond", count:1..64}` |
+| Confirm a UI/detail ping | `play_sound {sound:"minecraft:ui.button.click", player:"<name>"}` |
+
+Restore daylight with `set_time {time:"day"}` if you changed time; weather
+`duration_s` restores clear automatically (best-effort per adapter).
 
 ## Budgets and failure recovery
 

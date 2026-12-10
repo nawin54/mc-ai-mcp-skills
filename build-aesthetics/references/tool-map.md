@@ -1,7 +1,10 @@
-# Tool map — the 30 tools of mc-ai-mcp v0.12.1
+# Tool map — the 40 tools of mc-ai-mcp v0.13.0
 
-Every tool listed here is real and callable in v0.12.1. Parameters shown are
-the ones a builder needs; full schemas live in `mcp-server/src/tools/schemas.ts`.
+Every tool listed here is real and callable in v0.13.0: **34 core tools +
+6 opt-in actions**. On v0.12.1 the **30-tool subset** still works —
+everything except the Deep reads, `build_guide`, and the actions (the loop,
+budgets, and shared numbers are unchanged). Parameters shown are the ones a
+builder needs; full schemas live in `mcp-server/src/tools/schemas.ts`.
 Coordinates are absolute world positions `[x, y, z]`; boxes are inclusive
 `{min, max}`. Sessions must be opened before any write.
 
@@ -23,6 +26,18 @@ Coordinates are absolute world positions `[x, y, z]`; boxes are inclusive
 | `search_registry` | Read-only block/entity id catalog (first online adapter). Substring match, paged. No session needed. | `kind` (`block`/`entity`), `query?` ≤64 chars, `limit` 1–50, `page` |
 | `scan_region` | Compact box scan: top-12 palette (id+count), min/max top height, water/lava flags. Text only. | `session_id`, `box`, `detail` (`palette`/`height`/`both`) |
 | `get_block` | Read one block: id plus state properties. `block:null` for air. | `session_id`, `pos` |
+
+## Deep reads (3) — v0.13.0
+
+Targeted text reads that replace `get_block` sweeps and screenshot loops.
+All three stay inside the session extent and cap replies: positions/rows
+≤256 with `total`/`truncated` flags.
+
+| Tool | What it does | Key params |
+|---|---|---|
+| `find_blocks` | Every position of 1–16 block ids inside a box: `{positions:[{pos,id}], total, truncated}`. `total` counts ALL matches; at most 256 positions are returned. | `session_id`, `box`, `blocks` 1–16 ids |
+| `get_entities` | Non-player entities (type, uuid, pos) in the extent or inside `box` — check spawned decorations without screenshots. Max 256 rows. On Paper it loads the box's chunks first, so it works with no players online. | `session_id`, `box?` |
+| `get_biome` | Dominant biome of a box plus top-3 counts, sampled per column at mid-Y: `{biome, counts:[{id,count}], sampled}`. | `session_id`, `box` |
 
 ## Plan and vision (3)
 
@@ -72,4 +87,29 @@ Budget 512/session; tracked by `undo_last` and `session_end(keep_blocks:false)`.
 | `spawn_item_frame` | Item frame facing n/s/e/w/up/down, optional item. Bedrock spawns an empty frame. | `pos`, `facing?`, `item?` |
 | `summon_mob` | Summon mob by namespaced type, optional name. | `type`, `pos`, `name?` |
 
-Count check: 6 + 3 + 3 + 10 + 2 + 2 + 4 = **30 tools**.
+## Meta (1) — v0.13.0
+
+| Tool | What it does | Key params |
+|---|---|---|
+| `build_guide` | Read-only curated aesthetics checklist, no `session_id`, no LLM. Topics: `composition`, `palette`, `lighting`, `proportions`, `detailing`, `loop` (omit topic → all six; unknown topic → `invalid_topic` listing valid ones). | `topic?` |
+
+## Actions, opt-in (6) — v0.13.0
+
+Off unless the adapter advertises `enable-actions=true`; the default is
+**disabled** and calls return `actions_disabled`. Every call emits one
+**INFO audit line** (who / tool / args summary / result / ms). These are
+server interactions, not construction — use them only with explicit owner
+permission.
+
+| Tool | What it does | Key params |
+|---|---|---|
+| `teleport_player` | Teleport an online player by exact name to block coordinates. Typed args only. | `player`, `pos` |
+| `give_item` | Give 1–64 of a namespaced item id to an online player; rejects when the stack cannot fit. | `player`, `item`, `count` 1–64 |
+| `send_message` | Private chat message to one online player — not a broadcast. | `player`, `message` ≤256 chars |
+| `set_time` | World time: `day`/`noon`/`night`/`midnight` or explicit ticks 0–24000. | `time` |
+| `set_weather` | Weather `clear`/`rain`/`thunder`; optional auto-clear after `duration_s` 1–3600 (best-effort per adapter). | `weather`, `duration_s?` |
+| `play_sound` | Play a namespaced sound id for one player or at block coords — exactly one of `player`/`pos`. | `sound`, `player?` XOR `pos?` |
+
+Count check: 6 + 3 + 3 + 3 + 10 + 2 + 2 + 4 + 1 + 6 = **40 tools**
+(34 core + 6 opt-in actions). v0.12.1 = this map minus Deep reads,
+`build_guide`, and the actions = 30.
