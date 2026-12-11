@@ -1,7 +1,7 @@
 # mc-ai-mcp build-aesthetics skill
 
 Agent playbook for building good-looking Minecraft structures with
-[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.13.0+` (40-tool set:
+[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.14.0+` (40-tool set:
 34 core tools + 6 opt-in actions). Everything in this bundle is done by
 calling the server's real tools; there are no scripts and no images. On
 `v0.12.1` the 30-tool subset still works — see Compatibility below.
@@ -46,12 +46,19 @@ build-aesthetics/
 
 ## Compatibility
 
-- Tool names, parameters, and budgets match mc-ai-mcp `v0.13.0`
+- Tool names, parameters, and budgets match mc-ai-mcp `v0.14.0`
   (40 tools = 34 core + 6 opt-in actions). On `v0.12.1` the 30-tool subset
   works: everything in `references/tool-map.md` except the Deep reads
   (`find_blocks`/`get_entities`/`get_biome`), `build_guide`, and the actions.
   If a newer release adds tools, check the live tool list before relying on
   anything not documented in `references/tool-map.md`.
+- `plan_layout` changes in `v0.14.0`: its old maxima are now a
+  **recommended** envelope — exceeding it returns `needs_confirmation`
+  (ask the user, then re-call with `confirm:true`; success carries
+  `warnings[]`) — and a **hard ceiling** (footprint ≤1024/side, floors
+  ≤256, blocks_estimate ≤2,000,000) returns `too_large`, which `confirm`
+  cannot bypass. Fit arithmetic is unchanged. On `v0.13.0` and `v0.12.1`
+  the old hard maxima apply directly. See `references/tool-map.md`.
 - Opt-in actions require the adapter to advertise `enable-actions=true`
   (default off → `actions_disabled`); every call emits one INFO audit line.
   They are not part of the build loop — use only with owner permission.

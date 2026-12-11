@@ -1,7 +1,8 @@
-# Tool map — the 40 tools of mc-ai-mcp v0.13.0
+# Tool map — the 40 tools of mc-ai-mcp v0.14.0
 
-Every tool listed here is real and callable in v0.13.0: **34 core tools +
-6 opt-in actions**. On v0.12.1 the **30-tool subset** still works —
+Every tool listed here is real and callable in v0.14.0: **34 core tools +
+6 opt-in actions**. v0.14.0 changes only `plan_layout` params (advisory
+limits + `confirm` — see below). On v0.12.1 the **30-tool subset** still works —
 everything except the Deep reads, `build_guide`, and the actions (the loop,
 budgets, and shared numbers are unchanged). Parameters shown are the ones a
 builder needs; full schemas live in `mcp-server/src/tools/schemas.ts`.
@@ -43,9 +44,26 @@ All three stay inside the session extent and cap replies: positions/rows
 
 | Tool | What it does | Key params |
 |---|---|---|
-| `plan_layout` | Server-side hotel/inn planner: corridor along X, two room rows, perimeter windows, ground door, corner columns, optional stair core. Dry run by default; returns `ops` ready for `apply_ops` + `summary {rooms_per_floor, total_rooms, ops_count, blocks_estimate}`. Fit failures return `{ok:false, code:"fit", suggestions}`. | `origin`, `footprint {dx,dz}` 5–256, `floors` 1–64, `floor_height` 3–16 (use 5), `materials {wall, floor, column?, window?}`, `corridor_width` 1–16, `room {dx,dz}` 2–64, `window_spacing?` (use 3), `door? {w,h}`, `stair_core? {dx,dz,position}`, `roof?`, `apply?` |
+| `plan_layout` | Server-side hotel/inn planner: corridor along X, two room rows, perimeter windows, ground door, corner columns, optional stair core. Dry run by default; returns `ops` ready for `apply_ops` + `summary {rooms_per_floor, total_rooms, ops_count, blocks_estimate}`. Fit failures return `{ok:false, code:"fit", suggestions}`. Size limits are advisory since v0.14.0 — see the limits table below. | `origin`, `footprint {dx,dz}` 5–1024 (recommended ≤256/side), `floors` 1–256 (recommended ≤64), `floor_height` 3–32 (recommended ≤16, use 5), `materials {wall, floor, column?, window?}`, `corridor_width` 1–64 (recommended ≤16), `room {dx,dz}` 2–256 (recommended ≤64), `window_spacing?` 1–64 (use 3), `door? {w,h}`, `stair_core? {dx,dz,position}`, `roof?`, `confirm?`, `apply?` |
 | `verify_plan` | PASS/FAIL check that the world matches a plan. Expands `set_block`/`fill_box`/`wall_run`/`floor_slab` server-side (overlap = last wins) or explicit `cells`. Compares ids only; ≤10 mismatches; reply ≤2KB. | `session_id`, `expected {ops:[…]}\|{cells:[…]}\|[ops]`, `box?` |
 | `capture_view` | Vision hook: `ir` = applied-vs-queued digest; `heightmap` = grid; `topdown_png` = image (Java). Costs vision tokens — start/end only. | `session_id`, `mode`, `region?` |
+
+### plan_layout size gates (v0.14.0)
+
+Fit errors come first (`code:"fit"`); then size gates apply in this order:
+
+| Gate | Values | Reply |
+|---|---|---|
+| Recommended | footprint ≤256/side, floors ≤64, floor_height ≤16, corridor_width ≤16, room ≤64, window_spacing ≤32, stair ≤32, blocks_estimate ≤300,000 | runs normally, no `warnings` |
+| Beyond recommended, within hard caps | any value above its recommended limit | `{ok:false, code:"needs_confirmation", beyond:[{param,value,recommended}], blocks_estimate, advice}` — nothing is journaled |
+| Hard caps | footprint ≤1024/side, floors ≤256, floor_height ≤32, corridor_width ≤64, room ≤256, window_spacing ≤64, stair ≤128, blocks_estimate ≤2,000,000 | `{ok:false, code:"too_large"}` even with `confirm:true` — split the build |
+
+**Confirmation flow (agent rule):** `needs_confirmation` → the agent MUST
+ask the user whether a build this large is intended (quote `beyond`) → only
+after explicit approval, re-call the same params plus `confirm:true` → the
+reply is `{ok:true, ops, summary, warnings:[…]}` carrying the same list as
+`warnings[]`. Never auto-confirm and never re-call with `confirm:true`
+before the user answers.
 
 ## Bulk write (10)
 

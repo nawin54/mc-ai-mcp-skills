@@ -67,6 +67,39 @@ floor 1 counts as guest rooms (there is no lobby contract).
 If the reply is `{ok:false, code:"fit"}`: apply the numeric `suggestions`
 (usually `room_dz` or `footprint_dz`), rerun the dry run. Never force values.
 
+## Larger footprints — confirm first, then compose
+
+Fit arithmetic is unchanged in v0.14.0: rooms still tile the interior
+exactly, so `(footprint.dz − 2 − corridor_width) / 2` must be a whole
+`room.dz` (43×23 with corridor 3 → 9, as above). The 43×23 run sits inside
+the recommended envelope (footprint ≤256/side, room ≤64, corridor ≤16), so
+v0.14.0 returns the same reply as v0.12.1 — no confirmation needed. One run
+comfortably covers interior depth ≤ 16 + 2×64 = 144. Very long builds still
+compose several planner sections stitched on a shared wall line; one giant
+plan is not the tool for them.
+
+Sizes beyond the recommended envelope return
+`{ok:false, code:"needs_confirmation", beyond:[{param,value,recommended}]}`
+— ask the user before re-calling with `confirm:true`; success then carries
+the same list as `warnings[]`. Hard caps (1024/side, floors 256,
+2,000,000 blocks) return `too_large`, and `confirm` cannot bypass them.
+
+Example — the user asks for footprint 100×300:
+
+| Turn | Content |
+|---|---|
+| User | "Build the harbor hotel, 5 floors, footprint 100×300." |
+| You | `plan_layout {footprint:{dx:100,dz:300}, floors:5, corridor_width:4, room:{dx:14,dz:147}, window_spacing:10, …}` → `{ok:false, code:"needs_confirmation", beyond:[{param:"footprint.dz", value:300, recommended:256}, {param:"room.dz", value:147, recommended:64}]}` |
+| You (to user) | "300 deep and 147-deep rooms are past the planner's recommended envelope. Proceed as one confirmed plan, or compose it from shorter sections?" |
+| User | "Confirmed — one plan." |
+| You | same call + `"confirm":true` → `{ok:true, ops, summary, warnings:[…]}` |
+
+The example tiles — `(300 − 2 − 4) / 2 = 147` is whole — and
+`window_spacing:10` keeps the 300-long sides at 30 windows (≤32 cap; spacing
+3 would yield 100 and return `code:"fit"`). When the arithmetic does not
+land whole, or a wall needs more than 32 window openings, compose sections
+instead of forcing params.
+
 ## Step 2 — Apply (two options)
 
 Option A — planner enqueues directly:

@@ -5,7 +5,7 @@ description: Playbook for AI agents building Minecraft structures that read as h
 
 # build-aesthetics — make AI builds read as human-built
 
-A build playbook for the mc-ai-mcp server (**40 tools, v0.13.0+**). Humans
+A build playbook for the mc-ai-mcp server (**40 tools, v0.14.0+**). Humans
 build in passes; so do you. Rough massing, verify, detail, polish — never one
 perfect pass from nothing. All rules here were measured on live gates; the
 numbers and tool-choice rationale live in `references/real-runs.md`.
@@ -64,10 +64,16 @@ never invent a tool.
 
 ## Version notes
 
-- **v0.13.0+ (this file)** — all 40 tools in `references/tool-map.md`: 34
-  core tools plus deep reads (`find_blocks`, `get_entities`, `get_biome`),
-  `build_guide`, and six opt-in actions. The loop and all budgets below are
-  unchanged from v0.12.1.
+- **v0.14.0+ (this file)** — the same 40 tools as v0.13.0; `plan_layout`
+  size limits are now advisory. Beyond the recommended envelope it returns
+  `needs_confirmation` (ask the user, then re-call with `confirm:true`;
+  success carries `warnings[]`); beyond the hard caps it returns
+  `too_large` and `confirm` cannot bypass. The loop and all budgets below
+  are unchanged.
+- **v0.13.0** — 40 tools: 34 core plus deep reads (`find_blocks`,
+  `get_entities`, `get_biome`), `build_guide`, and six opt-in actions;
+  `plan_layout` still hard-caps at the old maxima (footprint ≤256/side,
+  floors ≤64, room ≤64, floor_height ≤16) with no `confirm` flag.
 - **v0.12.1** — the 30-tool subset: everything in the loop works except the
   deep reads, `build_guide`, and the actions. Tool map groups are the same;
   skip the v0.13.0 sections.
