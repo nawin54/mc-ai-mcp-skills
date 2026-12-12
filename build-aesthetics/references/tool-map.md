@@ -1,13 +1,17 @@
-# Tool map — the 44 tools of mc-ai-mcp v0.15.0
+# Tool map — the 49 tools of mc-ai-mcp v0.16.0
 
-Every tool listed here is real and callable in v0.15.0: **38 core tools +
-6 opt-in actions**. v0.15.0 adds `submit_plan`/`plan_status` (plan approval)
-and `get_nbt`/`set_nbt` (Paper-first NBT), and extends `search_registry` to
-`kind:"item"|"dimension"`. Access modes: `/aibuild access
+Every tool listed here is real and callable in v0.16.0: **43 core tools +
+6 opt-in actions**. v0.16.0 adds the region transforms
+(`copy_region`/`paste_clipboard`/`move_region`) and the block-state editor
+(`edit_block_states`/`list_block_states`), and fixes Paper 1.21.9+ NBT via the
+modern `ValueInput/ValueOutput` path. v0.15.0 added
+`submit_plan`/`plan_status` (plan approval) and `get_nbt`/`set_nbt`
+(Paper-first NBT), and extended `search_registry` to `kind:"item"|"dimension"`.
+Access modes: `/aibuild access
 askeverytime|autoapprove|fullaccess` — `askeverytime` is the release default,
 so direct mutating calls return `needs_plan` until the owner approves a plan
-or switches the mode. On v0.14.0 the **40-tool subset** works (no plan/NBT
-tools, registry block|entity only); on v0.12.1 the **30-tool subset** works —
+or switches the mode. On v0.15.0 the **44-tool subset** works (no region/state
+tools); on v0.14.0 the **40-tool subset**; on v0.12.1 the **30-tool subset** —
 everything except the Deep reads, `build_guide`, and the actions. Parameters
 shown are the ones a builder needs; full schemas live in
 `mcp-server/src/tools/schemas.ts`. Coordinates are absolute world positions
@@ -51,7 +55,7 @@ All three stay inside the session extent and cap replies: positions/rows
 |---|---|---|
 | `plan_layout` | Server-side hotel/inn planner: corridor along X, two room rows, perimeter windows, ground door, corner columns, optional stair core. Dry run by default; returns `ops` ready for `apply_ops` + `summary {rooms_per_floor, total_rooms, ops_count, blocks_estimate}`. Fit failures return `{ok:false, code:"fit", suggestions}`. Size limits are advisory since v0.14.0 — see the limits table below. | `origin`, `footprint {dx,dz}` 5–1024 (recommended ≤256/side), `floors` 1–256 (recommended ≤64), `floor_height` 3–32 (recommended ≤16, use 5), `materials {wall, floor, column?, window?}`, `corridor_width` 1–64 (recommended ≤16), `room {dx,dz}` 2–256 (recommended ≤64), `window_spacing?` 1–64 (use 3), `door? {w,h}`, `stair_core? {dx,dz,position}`, `roof?`, `confirm?`, `apply?` |
 | `verify_plan` | PASS/FAIL check that the world matches a plan. Expands `set_block`/`fill_box`/`wall_run`/`floor_slab` server-side (overlap = last wins) or explicit `cells`. Compares ids only; ≤10 mismatches; reply ≤2KB. | `session_id`, `expected {ops:[…]}\|{cells:[…]}\|[ops]`, `box?` |
-| `capture_view` | Vision hook: `ir` = applied-vs-queued digest; `heightmap` = grid; `topdown_png` = image (Java). Costs vision tokens — start/end only. | `session_id`, `mode`, `region?` |
+| `capture_view` | Vision hook: `ir` = applied-vs-queued digest; `heightmap` = grid; `topdown_png` = image (Java). `max_size` 32–1024 (default 512) downsamples the PNG; metadata reports `downsampled/scale`. Costs vision tokens — start/end only. | `session_id`, `mode`, `region?`, `max_size?` |
 
 ### plan_layout size gates (v0.14.0)
 
@@ -84,12 +88,13 @@ before the user answers.
 | `get_nbt` | Read one entity (uuid or pos) or block entity (pos) inside the session extent as SNBT (≤32KB, depth ≤32). Optional `path` projects a subtree. Player NBT is never exposed. Requires adapter capability `nbt_read`. | `session_id`, `target` (`entity`/`block_entity`), `uuid?`, `pos?`, `path?` |
 | `set_nbt` | Write SNBT (≤32KB, depth ≤32), merge by default; `replace` only in fullaccess. Denied block entities (bedrock/barrier/command_block + structure/jigsaw floor) return `denied_nbt`; always-denied keys are rejected; plan-based writes are allowlist-only. Requires `nbt_write`. Audit logs target/bytes/hash only. | `session_id`, `target`, `uuid?`, `pos?`, `nbt`, `merge` |
 
-Capability note: Paper advertises NBT when NMS reflection resolves; Paper
-1.21.11 moved to `ValueInput/ValueOutput` and is fixed in v0.15.1 — until
-then expect `nbt_unsupported` on that build and do not make NBT a build
-dependency. Fabric/NeoForge/Bedrock currently advertise `nbt_read/write=false`.
+Capability note: Paper advertises NBT when the probe resolves. Since v0.16.0
+the probe tries the modern `ValueInput/ValueOutput` serializers first (Paper
+1.21.9+, 26.x) and falls back to legacy `CompoundTag`; expect
+`nbt_read/nbt_write=true` on current Paper. Fabric/NeoForge/Bedrock currently
+advertise `nbt_read/write=false`.
 
-## Bulk write (10)
+## Bulk write (13) — region transforms v0.16.0
 
 | Tool | What it does | Key params / budgets |
 |---|---|---|
@@ -99,10 +104,25 @@ dependency. Fabric/NeoForge/Bedrock currently advertise `nbt_read/write=false`.
 | `floor_slab` | SUGAR. Slab: top layer at `box.min.y`, `thickness` downward. | `box`, `material`, `thickness` 1–16 |
 | `replace_blocks` | Mask replace inside extent (paths, palette swaps). | `box`, `from` (1–16 ids), `to`, `to_states?` |
 | `clone_region` | Copy region to another anchor, optional mirror. | `src`, `dst`, `mirror?` (`x`/`z`) |
+| `copy_region` | Snapshot a box into the per-session clipboard (≤262,144 blocks, block states included when the adapter reads them). One clipboard per session — a new copy replaces it; cleared on `session_end`. | `session_id`, `box` |
+| `paste_clipboard` | Place the clipboard with min corner at `anchor`: rotation 0/90/180/270, mirror none/x/z (applied before rotation), optional `replace_air_only`. One journaled op, one undo snapshot; unsupported states reject the whole call (`state_unsupported:<block>:<prop>:<index>`). | `session_id`, `anchor`, `rotation?`, `mirror?`, `replace_air_only?` |
+| `move_region` | Cut/move = copy + paste + guarded clear (only `delete_source:true`). If paste fails the source stays; undo restores both halves (`undo_last {ops:2}`). | `session_id`, `src`, `dst`, `rotation?`, `mirror?`, `delete_source` |
 | `paste_template` | Paste a saved template with rotation — repeated modules. | `template`, `anchor`, `rotation?` |
 | `compose_zone` | Paste 1–64 templates at anchors in one call. | `placements [{template, anchor}]` |
 | `clear_foundation` | Clear/level ground inside extent: sets air from `region.min.y − depth` up to `region.max.y`. Follow with a floor slab. | `region`, `depth?` 1–32 |
 | `set_block` | Fine-edit ONE block. Quota **512 calls/session**. | `pos`, `block`, `states?` |
+
+## Block states (2) — v0.16.0, debug-stick equivalent
+
+Paper embedded is the reference: patches are validated against the Paper
+registry. `set_block`/`fill_box`/`replace_blocks` also accept optional
+`states`/`to_states` on adapters that support states. Block states only —
+never NBT.
+
+| Tool | What it does | Key params |
+|---|---|---|
+| `list_block_states` | Valid properties + allowed values for one block id (bounded 32 props × 64 values). Use before inventing a state combo. | `block` |
+| `edit_block_states` | Id-preserving partial merge of `states` into one existing block, one journaled `set_block` and one undo. Unknown property/value → `state_invalid`; deny-listed/air → `not_editable`. Fabric/NeoForge/broker return `state_unsupported` in v0.16. | `session_id`, `pos`, `states` |
 
 ## Templates (2)
 
@@ -153,7 +173,7 @@ permission.
 | `set_weather` | Weather `clear`/`rain`/`thunder`; optional auto-clear after `duration_s` 1–3600 (best-effort per adapter). | `weather`, `duration_s?` |
 | `play_sound` | Play a namespaced sound id for one player or at block coords — exactly one of `player`/`pos`. | `sound`, `player?` XOR `pos?` |
 
-Count check: 6 + 3 + 3 + 3 + 2 + 2 + 10 + 2 + 2 + 4 + 1 + 6 = **44 tools**
-(38 core + 6 opt-in actions). v0.14.0 = 40 tools (no plan/NBT, registry
-block|entity only); v0.12.1 = 30 tools (this map minus Deep reads,
-`build_guide`, plan/NBT, and the actions).
+Count check: 6 + 3 + 3 + 3 + 2 + 2 + 13 + 2 + 2 + 4 + 2 + 1 + 6 = **49 tools**
+(43 core + 6 opt-in actions). v0.15.0 = 44 tools (no region/state tools);
+v0.14.0 = 40; v0.12.1 = 30 (this map minus Deep reads, `build_guide`,
+plan/NBT, region/state, and the actions).

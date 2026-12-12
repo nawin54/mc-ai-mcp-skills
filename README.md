@@ -1,11 +1,11 @@
 # mc-ai-mcp build-aesthetics skill
 
 Agent playbook for building good-looking Minecraft structures with
-[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.15.0+` (44-tool set:
-38 core tools + 6 opt-in actions). Everything in this bundle is done by
+[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.16.0+` (49-tool set:
+43 core tools + 6 opt-in actions). Everything in this bundle is done by
 calling the server's real tools; there are no scripts and no images. On
-`v0.14.0` the 40-tool subset still works, and on `v0.12.1` the 30-tool subset
-works — see Compatibility below.
+`v0.15.0` the 44-tool subset still works, on `v0.14.0` the 40-tool subset, and
+on `v0.12.1` the 30-tool subset — see Compatibility below.
 
 ## Install
 
@@ -29,7 +29,7 @@ build-aesthetics/
 ├── examples.md                  # 3 end-to-end prompt → build sequences with checks
 ├── references/
 │   ├── workflow-loop.md         # phases, shared site numbers, budgets, adapters
-│   ├── tool-map.md              # all 44 tools grouped by job, key params
+│   ├── tool-map.md              # all 49 tools grouped by job, key params
 │   ├── geometry-organic.md      # arbitrary angles, curves, arches, statues, cliffs
 │   ├── ground-attach.md         # foundations, anti-floating checks, exceptions
 │   ├── reference-to-build.md    # screenshots/reference images → voxel plans
@@ -50,19 +50,24 @@ build-aesthetics/
 
 ## Compatibility
 
-- Tool names, parameters, and budgets match mc-ai-mcp `v0.15.0`
-  (44 tools = 38 core + 6 opt-in actions). `v0.15.0` adds
+- Tool names, parameters, and budgets match mc-ai-mcp `v0.16.0`
+  (49 tools = 43 core + 6 opt-in actions). `v0.16.0` adds the region
+  transforms (`copy_region`/`paste_clipboard`/`move_region` with
+  rotation+mirror and strict state mapping) and the block-state editor
+  (`edit_block_states`/`list_block_states`; Paper embedded reference).
+  `v0.15.0` adds
   `submit_plan`/`plan_status` (plan approval) and `get_nbt`/`set_nbt`
   (Paper-first NBT), and extends `search_registry` to `kind:"item"|"dimension"`.
   Access modes via `/aibuild access askeverytime|autoapprove|fullaccess`;
   `askeverytime` is the release default, so direct mutating calls return
   `needs_plan` until the owner approves a plan or switches the mode.
-  On `v0.14.0` the 40-tool subset works (no plan/NBT tools, registry
-  block|entity only); on `v0.12.1` the 30-tool subset works: everything in
-  `references/tool-map.md` except the Deep reads
+  On `v0.15.0` the 44-tool subset works (no region/state tools); on `v0.14.0`
+  the 40-tool subset (no plan/NBT); on `v0.12.1` the 30-tool subset: everything
+  in `references/tool-map.md` except the Deep reads
   (`find_blocks`/`get_entities`/`get_biome`), `build_guide`, the plan/NBT
-  tools, and the actions. If a newer release adds tools, check the live tool
-  list before relying on anything not documented in `references/tool-map.md`.
+  tools, region/state, and the actions. If a newer release adds tools, check
+  the live tool list before relying on anything not documented in
+  `references/tool-map.md`.
 - **Ground attachment is the default** (`references/ground-attach.md`):
   floating only when the user explicitly asks; survey `y-1` under overhangs
   after each phase. Non-rectangular shapes must be voxelized in slices
@@ -80,8 +85,9 @@ build-aesthetics/
   every call emits one INFO audit line. They are not part of the build loop —
   use only with owner permission.
 - NBT is Paper-first and capability-gated (`nbt_read`/`nbt_write`).
-  Paper 1.21.11 moved to `ValueInput/ValueOutput`; that path is fixed in
-  `v0.15.1` — until then expect `nbt_unsupported` there. Fabric/NeoForge and
+  Since `v0.16.0` the probe tries the modern `ValueInput/ValueOutput`
+  serializers first (Paper 1.21.9+, 26.x) and falls back to legacy
+  `CompoundTag`, so current Paper advertises `true`. Fabric/NeoForge and
   Bedrock currently advertise `nbt_read/write=false`. Never make NBT a build
   dependency. Audit logs contain target/bytes/hash only, never contents.
 - Bedrock notes: `fill_box.holes` is ignored (carve air afterwards),

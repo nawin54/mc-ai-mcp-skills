@@ -5,7 +5,7 @@ description: Playbook for AI agents building Minecraft structures that read as h
 
 # build-aesthetics — make AI builds read as human-built
 
-A build playbook for the mc-ai-mcp server (**44 tools, v0.15.0+**). Humans
+A build playbook for the mc-ai-mcp server (**49 tools, v0.16.0+**). Humans
 build in passes; so do you. Rough massing, verify, detail, polish — never one
 perfect pass from nothing. All rules here were measured on live gates; the
 numbers and tool-choice rationale live in `references/real-runs.md`.
@@ -21,7 +21,7 @@ numbers and tool-choice rationale live in `references/real-runs.md`.
 - Choosing materials, lighting, paths, or foliage around a structure.
 
 Not for: redstone, command blocks, terrain generators, or non-mc-ai-mcp tool
-sets. Only the 44 tools documented in `references/tool-map.md` are real —
+sets. Only the 49 tools documented in `references/tool-map.md` are real —
 never invent a tool.
 
 ## The loop (always in this order)
@@ -43,7 +43,10 @@ never invent a tool.
 5. **Detail** — state blocks (stairs, slabs, trapdoors, buttons, banners),
    then entities (`spawn_armor_stand`, `spawn_item_frame`, `spawn_display`,
    `summon_mob`). One vignette per room.
-6. **Polish** — `replace_blocks` palette passes, small fixes, `undo_last` for
+6. **Polish** — `replace_blocks` palette passes, `edit_block_states` for
+   debug-stick fixes (never break/replace a block just to change its facing),
+   `copy_region`+`paste_clipboard` to repeat modules instead of re-tracing
+   them, `move_region` to relocate (undo restores both halves), `undo_last` for
    regressions. `capture_view` at start and end only.
 
 ## Non-negotiables
@@ -81,16 +84,21 @@ never invent a tool.
 
 ## Version notes
 
-- **v0.15.0+ (this file) — 44 tools:** v0.14.0's 40 tools plus
-  `submit_plan`/`plan_status` (plan approval, requester-bound) and
-  `get_nbt`/`set_nbt` (Paper-first NBT, capability-gated); `search_registry`
-  gains `kind:"item"|"dimension"`. Access modes via `/aibuild access`:
-  `askeverytime` is the release default, so direct mutating calls return
-  `needs_plan` until the owner approves a plan or switches to
-  `autoapprove`/`fullaccess`. `actions` default to true in the release build
-  (still owner-permission tools). NBT on Paper 1.21.11 is being fixed in
-  v0.15.1 (`ValueInput/ValueOutput` API); treat `nbt_unsupported` as a
-  capability gap, not a reason to skip the build.
+- **v0.16.0+ (this file) — 49 tools:** v0.15.0's 44 tools plus region
+  transforms (`copy_region`/`paste_clipboard` with rotation+mirror and state
+  mapping, `move_region` = copy+paste+guarded clear) and the block-state
+  editor (`list_block_states`/`edit_block_states`, Paper embedded reference;
+  other adapters `state_unsupported`). Paper 1.21.9+ NBT now uses the modern
+  `ValueInput/ValueOutput` path, so `get_nbt`/`set_nbt` work on current Paper.
+  `capture_view` takes `max_size` 32–1024 (default 512). Region clipboard is
+  per-session, ≤262,144 blocks, cleared on `session_end`.
+- **v0.15.0** — 44 tools: `submit_plan`/`plan_status` (plan approval,
+  requester-bound) and `get_nbt`/`set_nbt` (Paper-first NBT,
+  capability-gated); `search_registry` gains `kind:"item"|"dimension"`.
+  Access modes via `/aibuild access`: `askeverytime` is the release default,
+  so direct mutating calls return `needs_plan` until the owner approves a
+  plan or switches to `autoapprove`/`fullaccess`. `actions` default to true
+  in the release build (still owner-permission tools).
 - **v0.14.0** — 40 tools; `plan_layout` size limits are advisory. Beyond the
   recommended envelope it returns `needs_confirmation` (ask the user, then
   re-call with `confirm:true`; success carries `warnings[]`); beyond the hard
@@ -103,16 +111,17 @@ never invent a tool.
 - **v0.12.1** — the 30-tool subset: everything in the loop works except the
   deep reads, `build_guide`, and the actions. Tool map groups are the same;
   skip the v0.13.0 sections.
-- **Actions are opt-in** — off by default (`enable-actions=false` →
-  `actions_disabled`), one INFO audit line per call. Never call them as part
-  of a build or without explicit owner permission.
+- **Actions are owner-permission tools** — enabled by default since v0.15.0
+  (`enable-actions=true`; older configs may set false → `actions_disabled`),
+  one INFO audit line per call. Never call them as part of a build or without
+  explicit owner permission.
 
 ## File map — read what the task needs
 
 | File | Read when |
 |---|---|
 | [references/workflow-loop.md](references/workflow-loop.md) | always — phases, shared numbers, budgets, error recovery, adapter gaps |
-| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 44 tools grouped by job |
+| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 49 tools grouped by job |
 | [references/geometry-organic.md](references/geometry-organic.md) | arbitrary angles, curves, arches, statues, cliffs, trees (slice method) |
 | [references/ground-attach.md](references/ground-attach.md) | site survey, foundations, anti-floating checks, floating exceptions |
 | [references/reference-to-build.md](references/reference-to-build.md) | building from screenshots/reference images |
