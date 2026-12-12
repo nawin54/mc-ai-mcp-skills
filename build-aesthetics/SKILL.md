@@ -5,7 +5,7 @@ description: Playbook for AI agents building Minecraft structures that read as h
 
 # build-aesthetics — make AI builds read as human-built
 
-A build playbook for the mc-ai-mcp server (**40 tools, v0.14.0+**). Humans
+A build playbook for the mc-ai-mcp server (**44 tools, v0.15.0+**). Humans
 build in passes; so do you. Rough massing, verify, detail, polish — never one
 perfect pass from nothing. All rules here were measured on live gates; the
 numbers and tool-choice rationale live in `references/real-runs.md`.
@@ -14,27 +14,32 @@ numbers and tool-choice rationale live in `references/real-runs.md`.
 
 - Building, extending, decorating, or polishing any structure through
   mc-ai-mcp (`plan_layout`, `apply_ops`, `wall_run`, `fill_box`…).
+- Building from a **screenshot/reference image**, or any non-rectangular /
+  organic form (arches, circles, statues, cliffs, trees).
 - A build "looks AI-generated": flat facade, centered door, even roof, wrong
-  scale.
+  scale, floating pieces, or a shape that is only boxes.
 - Choosing materials, lighting, paths, or foliage around a structure.
 
 Not for: redstone, command blocks, terrain generators, or non-mc-ai-mcp tool
-sets. Only the 40 tools documented in `references/tool-map.md` are real —
+sets. Only the 44 tools documented in `references/tool-map.md` are real —
 never invent a tool.
 
 ## The loop (always in this order)
 
-1. **Recon** — `get_heightmap`, `get_world_state`, `get_players`,
-   `search_registry` (before any id), then `session_start`
-   (origin + rotation + extent; all writes must stay inside the extent).
+1. **Recon + site survey** — `get_heightmap`, `get_world_state`,
+   `get_players`, `scan_region` over the footprint, `search_registry`
+   (before any id), then `session_start` (origin + rotation + extent; all
+   writes must stay inside the extent). Check ground height per edge and
+   existing structures; ask before replacing them (`ground-attach.md`).
 2. **Blockout** — `plan_layout` dry run for multi-floor hotels/inns;
    `clear_foundation` → `floor_slab` → `wall_run` → `fill_box` massing by
    hand for everything else. No detail blocks yet.
 3. **Apply** — one `apply_ops` call per phase (1–256 ops); engine order.
 4. **Verify** — `verify_plan` with the same ops (ids only, states ignored);
    `scan_region`/`get_block` for spot checks, plus `find_blocks` /
-   `get_entities` / `get_biome` (v0.13.0) for targeted checks. PASS before
-   detailing.
+   `get_entities` / `get_biome` (v0.13.0) for targeted checks. Also check
+   **ground attachment** (`y-1` under overhangs) and the **silhouette**
+   against the reference before detailing. PASS before detailing.
 5. **Detail** — state blocks (stairs, slabs, trapdoors, buttons, banners),
    then entities (`spawn_armor_stand`, `spawn_item_frame`, `spawn_display`,
    `summon_mob`). One vignette per room.
@@ -43,6 +48,18 @@ never invent a tool.
 
 ## Non-negotiables
 
+- **Ground attachment is the default.** Unless the user explicitly asks for a
+  floating/sky structure (or names a floating site), every mass, arch,
+  balcony, bridge and decoration must reach the ground or a supported
+  structure. Survey `y-1` under overhangs; fix floaters with pillars,
+  brackets, roots or walls (`ground-attach.md`).
+- **Non-rectangular geometry is voxelized in slices.** Never assume 45°:
+  slopes are rational runs (2:3, 3:5, 1:4), curves are tables, organic forms
+  are per-slice spans (`geometry-organic.md`). A box is a failure mode, not a
+  default.
+- **Reference images are design briefs.** Extract style, silhouette,
+  proportions, palette and 2-3 hero motifs; build blockout first, compare,
+  then detail (`reference-to-build.md`). Do not promise 1:1 reproduction.
 - **3–5 base materials + 1 accent**, picked before placing. One accent per
   sightline.
 - **1-block relief everywhere**: recessed windows, proud columns, eave
@@ -64,12 +81,21 @@ never invent a tool.
 
 ## Version notes
 
-- **v0.14.0+ (this file)** — the same 40 tools as v0.13.0; `plan_layout`
-  size limits are now advisory. Beyond the recommended envelope it returns
-  `needs_confirmation` (ask the user, then re-call with `confirm:true`;
-  success carries `warnings[]`); beyond the hard caps it returns
-  `too_large` and `confirm` cannot bypass. The loop and all budgets below
-  are unchanged.
+- **v0.15.0+ (this file) — 44 tools:** v0.14.0's 40 tools plus
+  `submit_plan`/`plan_status` (plan approval, requester-bound) and
+  `get_nbt`/`set_nbt` (Paper-first NBT, capability-gated); `search_registry`
+  gains `kind:"item"|"dimension"`. Access modes via `/aibuild access`:
+  `askeverytime` is the release default, so direct mutating calls return
+  `needs_plan` until the owner approves a plan or switches to
+  `autoapprove`/`fullaccess`. `actions` default to true in the release build
+  (still owner-permission tools). NBT on Paper 1.21.11 is being fixed in
+  v0.15.1 (`ValueInput/ValueOutput` API); treat `nbt_unsupported` as a
+  capability gap, not a reason to skip the build.
+- **v0.14.0** — 40 tools; `plan_layout` size limits are advisory. Beyond the
+  recommended envelope it returns `needs_confirmation` (ask the user, then
+  re-call with `confirm:true`; success carries `warnings[]`); beyond the hard
+  caps it returns `too_large` and `confirm` cannot bypass. The loop and all
+  budgets below are unchanged.
 - **v0.13.0** — 40 tools: 34 core plus deep reads (`find_blocks`,
   `get_entities`, `get_biome`), `build_guide`, and six opt-in actions;
   `plan_layout` still hard-caps at the old maxima (footprint ≤256/side,
@@ -86,7 +112,10 @@ never invent a tool.
 | File | Read when |
 |---|---|
 | [references/workflow-loop.md](references/workflow-loop.md) | always — phases, shared numbers, budgets, error recovery, adapter gaps |
-| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 40 tools grouped by job |
+| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 44 tools grouped by job |
+| [references/geometry-organic.md](references/geometry-organic.md) | arbitrary angles, curves, arches, statues, cliffs, trees (slice method) |
+| [references/ground-attach.md](references/ground-attach.md) | site survey, foundations, anti-floating checks, floating exceptions |
+| [references/reference-to-build.md](references/reference-to-build.md) | building from screenshots/reference images |
 | [references/real-runs.md](references/real-runs.md) | measured gate numbers, TEST_3 lessons, decision flow (task → tool) |
 | [references/composition.md](references/composition.md) | massing, silhouette, sightlines, scale |
 | [references/proportions.md](references/proportions.md) | vertical stack, plan_layout fit rules, worked fixture |
@@ -105,7 +134,10 @@ never invent a tool.
 
 `apply_ops` 1–256 ops/call, stops at first error
 (`{executed, error_index, error, remaining}` — fix that op, resend the rest).
-`wall_run` ≤32 openings; `fill_box` ≤16 holes; `set_block` 512 calls/session
-(yes, inside `apply_ops` too); entities 512/session; `undo_last` 1–64 ops;
-`save_template` region ≤8192 blocks. `session_end keep_blocks:true` keeps the
-build and always releases the footprint lock — always close your session.
+`wall_run` ≤32 openings; `fill_box` ≤16 holes and one op ≤262,144 blocks
+(large boxes auto-chunk at 2048 blocks, but split deliberately for control).
+`set_block` 512 calls/session (yes, inside `apply_ops` too); entities
+512/session; `undo_last` 1–64 ops; `save_template` region ≤8192 blocks.
+One session extent ≤256×128×256 — split big sites into non-overlapping zones
+and end each with `keep_blocks:true`. `session_end keep_blocks:false` reverts
+the whole session; always close your session.

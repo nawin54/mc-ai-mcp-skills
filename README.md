@@ -1,10 +1,11 @@
 # mc-ai-mcp build-aesthetics skill
 
 Agent playbook for building good-looking Minecraft structures with
-[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.14.0+` (40-tool set:
-34 core tools + 6 opt-in actions). Everything in this bundle is done by
+[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.15.0+` (44-tool set:
+38 core tools + 6 opt-in actions). Everything in this bundle is done by
 calling the server's real tools; there are no scripts and no images. On
-`v0.12.1` the 30-tool subset still works — see Compatibility below.
+`v0.14.0` the 40-tool subset still works, and on `v0.12.1` the 30-tool subset
+works — see Compatibility below.
 
 ## Install
 
@@ -28,7 +29,10 @@ build-aesthetics/
 ├── examples.md                  # 3 end-to-end prompt → build sequences with checks
 ├── references/
 │   ├── workflow-loop.md         # phases, shared site numbers, budgets, adapters
-│   ├── tool-map.md              # all 40 tools grouped by job, key params
+│   ├── tool-map.md              # all 44 tools grouped by job, key params
+│   ├── geometry-organic.md      # arbitrary angles, curves, arches, statues, cliffs
+│   ├── ground-attach.md         # foundations, anti-floating checks, exceptions
+│   ├── reference-to-build.md    # screenshots/reference images → voxel plans
 │   ├── real-runs.md             # measured gate numbers, TEST_3 lessons, decision flow
 │   ├── composition.md           # silhouette, massing, sightlines, scale
 │   ├── proportions.md           # vertical stack + plan_layout fit rules
@@ -46,12 +50,24 @@ build-aesthetics/
 
 ## Compatibility
 
-- Tool names, parameters, and budgets match mc-ai-mcp `v0.14.0`
-  (40 tools = 34 core + 6 opt-in actions). On `v0.12.1` the 30-tool subset
-  works: everything in `references/tool-map.md` except the Deep reads
-  (`find_blocks`/`get_entities`/`get_biome`), `build_guide`, and the actions.
-  If a newer release adds tools, check the live tool list before relying on
-  anything not documented in `references/tool-map.md`.
+- Tool names, parameters, and budgets match mc-ai-mcp `v0.15.0`
+  (44 tools = 38 core + 6 opt-in actions). `v0.15.0` adds
+  `submit_plan`/`plan_status` (plan approval) and `get_nbt`/`set_nbt`
+  (Paper-first NBT), and extends `search_registry` to `kind:"item"|"dimension"`.
+  Access modes via `/aibuild access askeverytime|autoapprove|fullaccess`;
+  `askeverytime` is the release default, so direct mutating calls return
+  `needs_plan` until the owner approves a plan or switches the mode.
+  On `v0.14.0` the 40-tool subset works (no plan/NBT tools, registry
+  block|entity only); on `v0.12.1` the 30-tool subset works: everything in
+  `references/tool-map.md` except the Deep reads
+  (`find_blocks`/`get_entities`/`get_biome`), `build_guide`, the plan/NBT
+  tools, and the actions. If a newer release adds tools, check the live tool
+  list before relying on anything not documented in `references/tool-map.md`.
+- **Ground attachment is the default** (`references/ground-attach.md`):
+  floating only when the user explicitly asks; survey `y-1` under overhangs
+  after each phase. Non-rectangular shapes must be voxelized in slices
+  (`references/geometry-organic.md`) — arbitrary slopes, curves, arches,
+  statues, cliffs and trees, not just 45°.
 - `plan_layout` changes in `v0.14.0`: its old maxima are now a
   **recommended** envelope — exceeding it returns `needs_confirmation`
   (ask the user, then re-call with `confirm:true`; success carries
@@ -59,9 +75,15 @@ build-aesthetics/
   ≤256, blocks_estimate ≤2,000,000) returns `too_large`, which `confirm`
   cannot bypass. Fit arithmetic is unchanged. On `v0.13.0` and `v0.12.1`
   the old hard maxima apply directly. See `references/tool-map.md`.
-- Opt-in actions require the adapter to advertise `enable-actions=true`
-  (default off → `actions_disabled`); every call emits one INFO audit line.
-  They are not part of the build loop — use only with owner permission.
+- Actions are opt-in tools. From `v0.15.0` the release default is
+  `enable-actions=true` (older builds default off → `actions_disabled`);
+  every call emits one INFO audit line. They are not part of the build loop —
+  use only with owner permission.
+- NBT is Paper-first and capability-gated (`nbt_read`/`nbt_write`).
+  Paper 1.21.11 moved to `ValueInput/ValueOutput`; that path is fixed in
+  `v0.15.1` — until then expect `nbt_unsupported` there. Fabric/NeoForge and
+  Bedrock currently advertise `nbt_read/write=false`. Never make NBT a build
+  dependency. Audit logs contain target/bytes/hash only, never contents.
 - Bedrock notes: `fill_box.holes` is ignored (carve air afterwards),
   `scan_region`/`verify_plan` are best-effort (`read_deep=false`),
   `search_registry` returns a static best-effort list (`registry_search=false`),

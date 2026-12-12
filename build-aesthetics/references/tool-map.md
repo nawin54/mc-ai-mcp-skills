@@ -1,13 +1,18 @@
-# Tool map — the 40 tools of mc-ai-mcp v0.14.0
+# Tool map — the 44 tools of mc-ai-mcp v0.15.0
 
-Every tool listed here is real and callable in v0.14.0: **34 core tools +
-6 opt-in actions**. v0.14.0 changes only `plan_layout` params (advisory
-limits + `confirm` — see below). On v0.12.1 the **30-tool subset** still works —
-everything except the Deep reads, `build_guide`, and the actions (the loop,
-budgets, and shared numbers are unchanged). Parameters shown are the ones a
-builder needs; full schemas live in `mcp-server/src/tools/schemas.ts`.
-Coordinates are absolute world positions `[x, y, z]`; boxes are inclusive
-`{min, max}`. Sessions must be opened before any write.
+Every tool listed here is real and callable in v0.15.0: **38 core tools +
+6 opt-in actions**. v0.15.0 adds `submit_plan`/`plan_status` (plan approval)
+and `get_nbt`/`set_nbt` (Paper-first NBT), and extends `search_registry` to
+`kind:"item"|"dimension"`. Access modes: `/aibuild access
+askeverytime|autoapprove|fullaccess` — `askeverytime` is the release default,
+so direct mutating calls return `needs_plan` until the owner approves a plan
+or switches the mode. On v0.14.0 the **40-tool subset** works (no plan/NBT
+tools, registry block|entity only); on v0.12.1 the **30-tool subset** works —
+everything except the Deep reads, `build_guide`, and the actions. Parameters
+shown are the ones a builder needs; full schemas live in
+`mcp-server/src/tools/schemas.ts`. Coordinates are absolute world positions
+`[x, y, z]`; boxes are inclusive `{min, max}`. Sessions must be opened before
+any write.
 
 ## Session and status (6)
 
@@ -24,7 +29,7 @@ Coordinates are absolute world positions `[x, y, z]`; boxes are inclusive
 
 | Tool | What it does | Key params |
 |---|---|---|
-| `search_registry` | Read-only block/entity id catalog (first online adapter). Substring match, paged. No session needed. | `kind` (`block`/`entity`), `query?` ≤64 chars, `limit` 1–50, `page` |
+| `search_registry` | Read-only id catalog (first online adapter). Substring match, paged. No session needed. Paper: block/entity/item/dimension; Bedrock: static best-effort (`registry_search=false`). | `kind` (`block`/`entity`/`item`/`dimension`), `query?` ≤64 chars, `limit` 1–50, `page` |
 | `scan_region` | Compact box scan: top-12 palette (id+count), min/max top height, water/lava flags. Text only. | `session_id`, `box`, `detail` (`palette`/`height`/`both`) |
 | `get_block` | Read one block: id plus state properties. `block:null` for air. | `session_id`, `pos` |
 
@@ -64,6 +69,25 @@ after explicit approval, re-call the same params plus `confirm:true` → the
 reply is `{ok:true, ops, summary, warnings:[…]}` carrying the same list as
 `warnings[]`. Never auto-confirm and never re-call with `confirm:true`
 before the user answers.
+
+## Plan approval (2) — v0.15.0
+
+| Tool | What it does | Key params |
+|---|---|---|
+| `submit_plan` | Submit a plan for approval/execution. `askeverytime`: requires `requester` online, stores a pending plan and messages the requester with ACCEPT/DENY (TTL 120s); `autoapprove`/`fullaccess`: executes immediately. Execution is server-side, in order ops_batches → nbt → actions, journaled per batch; a direct mutating call in `askeverytime` returns `needs_plan`. Broker mode has no in-game approval and returns `approval_unsupported` in askeverytime. | `session_id`, `requester?` (required in askeverytime unless set on session_start), `summary` 1–512, `ops?` 1–256 or `ops_batches?` 1–64 batches, `actions?` ≤16 typed action calls, `nbt?` ≤16 writes |
+| `plan_status` | Poll a plan: `pending|approved|denied|expired|executed|failed`, executed/remaining counts, first error — never echoes payloads. | `plan_id` |
+
+## NBT (2) — v0.15.0, Paper-first
+
+| Tool | What it does | Key params |
+|---|---|---|
+| `get_nbt` | Read one entity (uuid or pos) or block entity (pos) inside the session extent as SNBT (≤32KB, depth ≤32). Optional `path` projects a subtree. Player NBT is never exposed. Requires adapter capability `nbt_read`. | `session_id`, `target` (`entity`/`block_entity`), `uuid?`, `pos?`, `path?` |
+| `set_nbt` | Write SNBT (≤32KB, depth ≤32), merge by default; `replace` only in fullaccess. Denied block entities (bedrock/barrier/command_block + structure/jigsaw floor) return `denied_nbt`; always-denied keys are rejected; plan-based writes are allowlist-only. Requires `nbt_write`. Audit logs target/bytes/hash only. | `session_id`, `target`, `uuid?`, `pos?`, `nbt`, `merge` |
+
+Capability note: Paper advertises NBT when NMS reflection resolves; Paper
+1.21.11 moved to `ValueInput/ValueOutput` and is fixed in v0.15.1 — until
+then expect `nbt_unsupported` on that build and do not make NBT a build
+dependency. Fabric/NeoForge/Bedrock currently advertise `nbt_read/write=false`.
 
 ## Bulk write (10)
 
@@ -113,8 +137,9 @@ Budget 512/session; tracked by `undo_last` and `session_end(keep_blocks:false)`.
 
 ## Actions, opt-in (6) — v0.13.0
 
-Off unless the adapter advertises `enable-actions=true`; the default is
-**disabled** and calls return `actions_disabled`. Every call emits one
+Off unless the adapter advertises `enable-actions=true`; from v0.15.0 the
+release default is **enabled** (older builds/ configs default disabled) and
+calls return `actions_disabled` when off. Every call emits one
 **INFO audit line** (who / tool / args summary / result / ms). These are
 server interactions, not construction — use them only with explicit owner
 permission.
@@ -128,6 +153,7 @@ permission.
 | `set_weather` | Weather `clear`/`rain`/`thunder`; optional auto-clear after `duration_s` 1–3600 (best-effort per adapter). | `weather`, `duration_s?` |
 | `play_sound` | Play a namespaced sound id for one player or at block coords — exactly one of `player`/`pos`. | `sound`, `player?` XOR `pos?` |
 
-Count check: 6 + 3 + 3 + 3 + 10 + 2 + 2 + 4 + 1 + 6 = **40 tools**
-(34 core + 6 opt-in actions). v0.12.1 = this map minus Deep reads,
-`build_guide`, and the actions = 30.
+Count check: 6 + 3 + 3 + 3 + 2 + 2 + 10 + 2 + 2 + 4 + 1 + 6 = **44 tools**
+(38 core + 6 opt-in actions). v0.14.0 = 40 tools (no plan/NBT, registry
+block|entity only); v0.12.1 = 30 tools (this map minus Deep reads,
+`build_guide`, plan/NBT, and the actions).
