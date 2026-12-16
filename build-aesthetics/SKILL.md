@@ -65,6 +65,12 @@ never invent a tool.
   window width, solid gap); buttresses/columns/pilasters sit on solid wall
   between windows, never over glass; keep offsets consistent
   (`depth-layering.md`).
+- **Walls and fences must connect.** After placing wall/fence runs, check
+  connectivity; isolated posts mean missing neighbor/state updates — fix with
+  `edit_block_states` or re-place; verify with `get_block`/`scan_region`.
+- **Clean up test/scaffold blocks.** Before the final report, remove temporary
+  dirt/planks/lantern/scaffold blocks and confirm test sessions reverted;
+  scan the site for leftovers.
 - **Non-rectangular geometry is voxelized in slices.** Never assume 45°:
   slopes are rational runs (2:3, 3:5, 1:4), curves are tables, organic forms
   are per-slice spans (`geometry-organic.md`). A box is a failure mode, not a

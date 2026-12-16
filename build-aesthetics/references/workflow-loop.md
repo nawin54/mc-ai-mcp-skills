@@ -75,6 +75,10 @@ positions + total), `get_entities` (non-player entities, ≤256 rows),
 - Bay pass: define the bay grid (pier/window/solid gap) before adding
   buttresses/columns; piers sit on solid wall between windows, never over
   glass; keep offsets consistent.
+- Connectivity pass: check wall/fence runs connect (no isolated posts); fix
+  states with `edit_block_states` or re-place.
+- Cleanup pass: remove test/scaffold blocks (dirt/planks/lantern) and verify
+  test sessions reverted; scan the site for leftovers before final capture.
 - Detail wave: state blocks via `apply_ops` (`set_block` entries are journaled
   individually), then entities via `spawn_*`/`summon_mob`.
 - Polish wave: `replace_blocks` palette passes, `wall_run`/`fill_box` fixes,

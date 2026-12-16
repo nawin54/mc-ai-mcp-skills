@@ -76,5 +76,6 @@ most visible error in small builds. Check with `get_block` at the peak cells.
 - [ ] Plinth row visible at the ground line (y=64)
 - [ ] No applied decoration on recessed planes
 - [ ] Buttresses/columns on solid wall between windows (no glass overlap)
+- [ ] Wall/fence runs connected (no isolated posts)
 - [ ] Wall-top <-> roof/eave seam sealed (no 1-block air row)
 - [ ] Ridge cells verified with `get_block`

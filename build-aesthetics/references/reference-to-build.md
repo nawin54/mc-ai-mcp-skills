@@ -61,6 +61,8 @@ Write down (or ask the host to describe):
 - Continuity: seams between slice groups and zones; `scan_region` the joins.
 - Seams: wall-top <-> roof/eave has no 1-block air row; buttresses sit on
   solid wall between windows (bay rhythm), not over glass.
+- Cleanup/connectivity: no test/scaffold blocks (dirt/planks/lantern) left;
+  wall/fence runs connected (no isolated posts).
 - Palette: `find_blocks` the accent and foundation; counts should match the
   plan, not random patches.
 - Report what matches the reference, what was abstracted, and any exception

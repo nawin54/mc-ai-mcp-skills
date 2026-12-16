@@ -64,4 +64,5 @@ elements until it reads without one.
 - [ ] One railing material, one banner color, one fence wood
 - [ ] Buttresses/columns aligned to bay grid (never over glass)
 - [ ] Wall-top/eave seam sealed (no air row)
+- [ ] No test/scaffold blocks left (dirt/planks/lantern)
 - [ ] Entities budget-checked; `scan_region palette` still matches palette doc
