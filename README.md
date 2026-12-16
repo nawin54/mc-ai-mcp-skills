@@ -1,11 +1,12 @@
 # mc-ai-mcp build-aesthetics skill
 
 Agent playbook for building good-looking Minecraft structures with
-[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.16.0+` (49-tool set:
-43 core tools + 6 opt-in actions). Everything in this bundle is done by
+[mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.17.0+` (50-tool set:
+44 core tools + 6 opt-in actions). Everything in this bundle is done by
 calling the server's real tools; there are no scripts and no images. On
-`v0.15.0` the 44-tool subset still works, on `v0.14.0` the 40-tool subset, and
-on `v0.12.1` the 30-tool subset — see Compatibility below.
+`v0.16.0` the 49-tool subset still works, on `v0.15.0` the 44-tool subset, on
+`v0.14.0` the 40-tool subset, and on `v0.12.1` the 30-tool subset — see
+Compatibility below.
 
 ## Install
 
@@ -29,7 +30,8 @@ build-aesthetics/
 ├── examples.md                  # 3 end-to-end prompt → build sequences with checks
 ├── references/
 │   ├── workflow-loop.md         # phases, shared site numbers, budgets, adapters
-│   ├── tool-map.md              # all 49 tools grouped by job, key params
+│   ├── tool-map.md              # all 50 tools grouped by job, key params
+│   ├── qa-gate.md               # final QA gate before reporting done
 │   ├── geometry-organic.md      # arbitrary angles, curves, arches, statues, cliffs
 │   ├── ground-attach.md         # foundations, anti-floating checks, exceptions
 │   ├── reference-to-build.md    # screenshots/reference images → voxel plans
@@ -50,8 +52,11 @@ build-aesthetics/
 
 ## Compatibility
 
-- Tool names, parameters, and budgets match mc-ai-mcp `v0.16.0`
-  (49 tools = 43 core + 6 opt-in actions). `v0.16.0` adds the region
+- Tool names, parameters, and budgets match mc-ai-mcp `v0.17.0`
+  (50 tools = 44 core + 6 opt-in actions). `v0.17.0` adds `clear_entities`
+  (remove item drops/XP orbs/trapped mobs; default `minecraft:item` +
+  `minecraft:experience_orb`, named preserved unless `include_named:true`;
+  Paper embedded reference). `v0.16.0` adds the region
   transforms (`copy_region`/`paste_clipboard`/`move_region` with
   rotation+mirror and strict state mapping) and the block-state editor
   (`edit_block_states`/`list_block_states`; Paper embedded reference).

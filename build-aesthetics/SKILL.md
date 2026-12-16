@@ -5,7 +5,7 @@ description: Playbook for AI agents building Minecraft structures that read as h
 
 # build-aesthetics — make AI builds read as human-built
 
-A build playbook for the mc-ai-mcp server (**49 tools, v0.16.0+**). Humans
+A build playbook for the mc-ai-mcp server (**50 tools, v0.17.0+**). Humans
 build in passes; so do you. Rough massing, verify, detail, polish — never one
 perfect pass from nothing. All rules here were measured on live gates; the
 numbers and tool-choice rationale live in `references/real-runs.md`.
@@ -21,7 +21,7 @@ numbers and tool-choice rationale live in `references/real-runs.md`.
 - Choosing materials, lighting, paths, or foliage around a structure.
 
 Not for: redstone, command blocks, terrain generators, or non-mc-ai-mcp tool
-sets. Only the 49 tools documented in `references/tool-map.md` are real —
+sets. Only the 50 tools documented in `references/tool-map.md` are real —
 never invent a tool.
 
 ## The loop (always in this order)
@@ -70,7 +70,9 @@ never invent a tool.
   `edit_block_states` or re-place; verify with `get_block`/`scan_region`.
 - **Clean up test/scaffold blocks.** Before the final report, remove temporary
   dirt/planks/lantern/scaffold blocks and confirm test sessions reverted;
-  scan the site for leftovers.
+  scan the site for leftovers. Use `clear_entities` (v0.17.0) for item drops /
+  XP orbs / trapped mobs (default item + experience_orb; named entities kept
+  unless `include_named:true`).
 - **Non-rectangular geometry is voxelized in slices.** Never assume 45°:
   slopes are rational runs (2:3, 3:5, 1:4), curves are tables, organic forms
   are per-slice spans (`geometry-organic.md`). A box is a failure mode, not a
@@ -99,7 +101,14 @@ never invent a tool.
 
 ## Version notes
 
-- **v0.16.0+ (this file) — 49 tools:** v0.15.0's 44 tools plus region
+- **v0.17.0+ (this file) — 50 tools:** v0.16.0's 49 tools plus
+  `clear_entities` (remove item drops/XP orbs/trapped mobs in a box; default
+  `minecraft:item` + `minecraft:experience_orb`, named preserved unless
+  `include_named:true`; Paper embedded reference, broker/other adapters
+  return `entity_clear_unsupported`). Also includes v0.16.1 fixes: undo
+  restores block states, wall/fence runs connect, `get_nbt` path supports
+  primitive tags, heightmap/capture_view honor `region`.
+- **v0.16.0** — 49 tools: v0.15.0's 44 tools plus region
   transforms (`copy_region`/`paste_clipboard` with rotation+mirror and state
   mapping, `move_region` = copy+paste+guarded clear) and the block-state
   editor (`list_block_states`/`edit_block_states`, Paper embedded reference;
@@ -136,7 +145,8 @@ never invent a tool.
 | File | Read when |
 |---|---|
 | [references/workflow-loop.md](references/workflow-loop.md) | always — phases, shared numbers, budgets, error recovery, adapter gaps |
-| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 49 tools grouped by job |
+| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 50 tools grouped by job |
+| [references/qa-gate.md](references/qa-gate.md) | final QA gate before reporting done (seams, bay rhythm, connectivity, cleanup, evidence) |
 | [references/geometry-organic.md](references/geometry-organic.md) | arbitrary angles, curves, arches, statues, cliffs, trees (slice method) |
 | [references/ground-attach.md](references/ground-attach.md) | site survey, foundations, anti-floating checks, floating exceptions |
 | [references/reference-to-build.md](references/reference-to-build.md) | building from screenshots/reference images |

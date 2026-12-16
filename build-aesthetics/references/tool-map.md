@@ -1,7 +1,7 @@
-# Tool map — the 49 tools of mc-ai-mcp v0.16.0
+# Tool map — the 50 tools of mc-ai-mcp v0.17.0
 
-Every tool listed here is real and callable in v0.16.0: **43 core tools +
-6 opt-in actions**. v0.16.0 adds the region transforms
+Every tool listed here is real and callable in v0.17.0: **44 core tools +
+6 opt-in actions**. v0.17.0 adds `clear_entities` (entity cleanup). v0.16.0 adds the region transforms
 (`copy_region`/`paste_clipboard`/`move_region`) and the block-state editor
 (`edit_block_states`/`list_block_states`), and fixes Paper 1.21.9+ NBT via the
 modern `ValueInput/ValueOutput` path. v0.15.0 added
@@ -149,6 +149,16 @@ Budget 512/session; tracked by `undo_last` and `session_end(keep_blocks:false)`.
 | `spawn_item_frame` | Item frame facing n/s/e/w/up/down, optional item. Bedrock spawns an empty frame. | `pos`, `facing?`, `item?` |
 | `summon_mob` | Summon mob by namespaced type, optional name. | `type`, `pos`, `name?` |
 
+## Entity cleanup (1) — v0.17.0
+
+Paper embedded is the reference; broker/other adapters return
+`entity_clear_unsupported` in v0.17.0. Never removes players; named entities
+are preserved unless `include_named:true`.
+
+| Tool | What it does | Key params |
+|---|---|---|
+| `clear_entities` | Remove non-player entities in the session extent or `box` filtered by `types` (default `minecraft:item` + `minecraft:experience_orb`). Returns `{removed, by_type, truncated}`. Use after terrain prep to clear drops/XP orbs and trapped mobs. | `session_id`, `box?`, `types?` 1–32 ids, `include_named?` (default false), `limit?` 1–512 (default 256) |
+
 ## Meta (1) — v0.13.0
 
 | Tool | What it does | Key params |
@@ -173,7 +183,7 @@ permission.
 | `set_weather` | Weather `clear`/`rain`/`thunder`; optional auto-clear after `duration_s` 1–3600 (best-effort per adapter). | `weather`, `duration_s?` |
 | `play_sound` | Play a namespaced sound id for one player or at block coords — exactly one of `player`/`pos`. | `sound`, `player?` XOR `pos?` |
 
-Count check: 6 + 3 + 3 + 3 + 2 + 2 + 13 + 2 + 2 + 4 + 2 + 1 + 6 = **49 tools**
-(43 core + 6 opt-in actions). v0.15.0 = 44 tools (no region/state tools);
+Count check: 6 + 3 + 3 + 3 + 2 + 2 + 13 + 2 + 2 + 4 + 1 + 2 + 1 + 6 = **50 tools**
+(44 core + 6 opt-in actions). v0.16.0 = 49 tools; v0.15.0 = 44 tools (no region/state tools);
 v0.14.0 = 40; v0.12.1 = 30 (this map minus Deep reads, `build_guide`,
 plan/NBT, region/state, and the actions).

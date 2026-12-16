@@ -79,6 +79,8 @@ positions + total), `get_entities` (non-player entities, ≤256 rows),
   states with `edit_block_states` or re-place.
 - Cleanup pass: remove test/scaffold blocks (dirt/planks/lantern) and verify
   test sessions reverted; scan the site for leftovers before final capture.
+  Use `clear_entities` (v0.17.0) for item drops/XP orbs/trapped mobs
+  (default `minecraft:item` + `minecraft:experience_orb`; named preserved).
 - Detail wave: state blocks via `apply_ops` (`set_block` entries are journaled
   individually), then entities via `spawn_*`/`summon_mob`.
 - Polish wave: `replace_blocks` palette passes, `wall_run`/`fill_box` fixes,
