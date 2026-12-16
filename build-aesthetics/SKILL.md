@@ -56,6 +56,15 @@ never invent a tool.
   balcony, bridge and decoration must reach the ground or a supported
   structure. Survey `y-1` under overhangs; fix floaters with pillars,
   brackets, roots or walls (`ground-attach.md`).
+- **Seal every seam (no slab/eave gap).** Before closing a roof, check the
+  wall-top <-> roof/eave junction: no 1-block air row between wall and roof;
+  support overhangs with upside-down stairs, bottom slabs, full blocks or a
+  cornice; check `y-1` under eaves/overhangs (`ground-attach.md`,
+  `depth-layering.md`).
+- **Bay rhythm before facade detail.** Define the bay grid first (pier width,
+  window width, solid gap); buttresses/columns/pilasters sit on solid wall
+  between windows, never over glass; keep offsets consistent
+  (`depth-layering.md`).
 - **Non-rectangular geometry is voxelized in slices.** Never assume 45°:
   slopes are rational runs (2:3, 3:5, 1:4), curves are tables, organic forms
   are per-slice spans (`geometry-organic.md`). A box is a failure mode, not a

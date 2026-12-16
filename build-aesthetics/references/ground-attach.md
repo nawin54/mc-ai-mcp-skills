@@ -38,6 +38,10 @@ specific floating site). "I want it to look cool" is not permission to float.
 4. Remove or support anything that fails: add a pillar, wall, bracket, chain,
    or root. A 1-block cosmetic float is still a fail unless the user asked for
    a magic/floating theme.
+5. Eave/soffit seam: check the row between wall top and roof/eave — no
+   1-block air gap; overhangs need upside-down stairs, bottom slab, full block
+   or cornice. `verify_plan` is id-only, so inspect with `get_block`/
+   `scan_region`/`capture_view`.
 
 ## When the user asks for floating
 

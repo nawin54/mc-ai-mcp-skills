@@ -62,4 +62,6 @@ elements until it reads without one.
 - [ ] Every window with shutters OR sill+lintel, not both randomly
 - [ ] One vignette per room, three layers max
 - [ ] One railing material, one banner color, one fence wood
+- [ ] Buttresses/columns aligned to bay grid (never over glass)
+- [ ] Wall-top/eave seam sealed (no air row)
 - [ ] Entities budget-checked; `scan_region palette` still matches palette doc

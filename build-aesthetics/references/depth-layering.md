@@ -35,6 +35,16 @@ detail wave adds sills/lintels with `set_block` (quota 512 — frames add up;
 batch them as `apply_ops` entries, which journal per op but spend no
 `set_block` quota when using `fill_box` for runs).
 
+## Bay rhythm and offsets
+
+Define the bay grid before placing any facade element: pier width + window
+width + solid gap (e.g. `pillar 1b -> solid wall 1-2b -> window 2-3b ->
+solid wall 1-2b -> pillar 1b`). Buttresses, columns and pilasters must sit on
+the solid wall between windows — never over glass. If a buttress lands on a
+window, shift the window 1 block, pair windows flanking the column, or use a
+pilaster/wall/fence instead. `verify_plan` checks ids only; confirm offsets
+with `get_block`/`scan_region`/`capture_view`.
+
 ## Layering order (back to front)
 
 1. Structural wall plane (wall base row 65, height 4).
@@ -65,4 +75,6 @@ most visible error in small builds. Check with `get_block` at the peak cells.
 - [ ] Eave overhang ≥1 on all sightline faces
 - [ ] Plinth row visible at the ground line (y=64)
 - [ ] No applied decoration on recessed planes
+- [ ] Buttresses/columns on solid wall between windows (no glass overlap)
+- [ ] Wall-top <-> roof/eave seam sealed (no 1-block air row)
 - [ ] Ridge cells verified with `get_block`

@@ -68,6 +68,13 @@ positions + total), `get_entities` (non-player entities, ≤256 rows),
 
 ## Phase 5 — Detail, then polish
 
+- Seam pass (before closing roof): check wall-top <-> roof/eave for a 1-block
+  air row; fill with upside-down stairs, bottom slab, full block or cornice;
+  inspect with `get_block`/`scan_region`/`capture_view` (`verify_plan` is
+  id-only and misses gaps).
+- Bay pass: define the bay grid (pier/window/solid gap) before adding
+  buttresses/columns; piers sit on solid wall between windows, never over
+  glass; keep offsets consistent.
 - Detail wave: state blocks via `apply_ops` (`set_block` entries are journaled
   individually), then entities via `spawn_*`/`summon_mob`.
 - Polish wave: `replace_blocks` palette passes, `wall_run`/`fill_box` fixes,
