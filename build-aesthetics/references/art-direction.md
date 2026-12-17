@@ -42,6 +42,10 @@ again before the final report.
   porch). Never relocate the main entrance to the rear as a quick square
   hole; a back/service door is secondary, smaller and discreet. Keep the
   front/back hierarchy readable from outside.
+- A portal needs a real frame: arched recess, lintel/trim, door leaves or
+  portcullis, threshold/steps; a dark empty opening reads as a hole. The
+  back/service door must not cut through the window rhythm or lack
+  frame/steps/overhang.
 - **Material coherence**: railings/fences/trim match the palette (dark oak
   with dark oak, deepslate with deepslate); bright oak against dark stone/wood
   reads as a different building.
@@ -102,6 +106,10 @@ Full blocks alone read as random block placement. Layer:
 - Example enchanting workshop: floating amethyst clusters/NoAI crystals above
   a dais, purple stained-glass runic path inlays, candles/end rods, lectern,
   bookshelf ring — not four amethyst full blocks in a row on the floor.
+- Organize the mix: a dais/base/ring/path with vertical layering (floor ->
+  low slabs -> pedestals -> floating items/end rods -> ceiling glow); never
+  scatter full blocks randomly at one level. Give the area a focal point and
+  readable path.
 
 ## 7. Art-critic pass
 
@@ -119,7 +127,9 @@ variation, theme. Fix the top 3 mismatches before the final report.
 - [ ] No glass floors/ceilings (skylight exception)
 - [ ] Entrance and back doors are clear and walkable before furnish
 - [ ] Main entrance at primary front bay; back door secondary/discreet
+- [ ] Main entrance has arch/frame/door/lintel/steps, not just a dark opening
 - [ ] Decoration mixes small blocks + entities/effects, not full blocks only
+- [ ] Decoration has focal point, height layers and path (not random full-block scatter)
 - [ ] Roof silhouette varied (dormers/chimneys/finials); no crude gold corner blocks
 - [ ] Asymmetry/organic variation present but coherent
 - [ ] Functional blocks (enchanting/armory/storage/bedrooms) have themed decor
