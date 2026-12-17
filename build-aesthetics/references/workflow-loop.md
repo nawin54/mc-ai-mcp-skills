@@ -71,8 +71,10 @@ positions + total), `get_entities` (non-player entities, ≤256 rows),
 - Art-direction pass (before detail): match detail/fixture scale to room
   volume (`art-direction.md`), plan structure (corbels, 2+ wall depth, no
   glass floors), write room-by-room window plan, verify entrance and back
-  door clear/walkable before furnishing, add deliberate asymmetry/organic
-  roof variation and themed vignettes around functional blocks.
+  door clear/walkable before furnishing (main entrance at front bay; back
+  door secondary), mix small blocks + entities/effects for decoration, add
+  deliberate asymmetry/organic roof variation and themed vignettes around
+  functional blocks.
 - Seam pass (before closing roof): check wall-top <-> roof/eave for a 1-block
   air row; fill with upside-down stairs, bottom slab, full block or cornice;
   inspect with `get_block`/`scan_region`/`capture_view` (`verify_plan` is

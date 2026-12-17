@@ -37,6 +37,11 @@ again before the final report.
 - **Entrance and back doors must be walkable** before decorating: remove any
   retained old wall segments, verify doorways/openings from outside to
   inside, and check the service/back door too.
+- **Entrance hierarchy**: the main entrance belongs at the primary front
+  architectural bay (under the balcony/central arch, with approach stairs and
+  porch). Never relocate the main entrance to the rear as a quick square
+  hole; a back/service door is secondary, smaller and discreet. Keep the
+  front/back hierarchy readable from outside.
 - **Material coherence**: railings/fences/trim match the palette (dark oak
   with dark oak, deepslate with deepslate); bright oak against dark stone/wood
   reads as a different building.
@@ -83,7 +88,22 @@ tiny lanterns reads as a warehouse/prison. If a wall is intentionally blank,
 give it a strong feature (banner, carving, buttress rhythm, climbing ivy,
 large window group).
 
-## 6. Art-critic pass
+## 6. Decoration scale mix (blocks + entities + effects)
+
+Full blocks alone read as random block placement. Layer:
+
+- **Small blocks**: slabs, stairs, buttons, candles, end rods, glass panes,
+  amethyst buds/clusters, chains, lightning rods, trapdoors, walls/fences.
+- **Entities**: NoAI floating items/displays, item frames, armor stands, text
+  displays. Use `spawn_display`/`spawn_item_frame`/`spawn_armor_stand`, and
+  `set_nbt {NoAI:1b}` on summoned mobs for floating art where appropriate.
+- **Effects**: particles from campfire/soul campfire, amethyst resonance,
+  beacon/light blocks, candles; keep readable, not noisy.
+- Example enchanting workshop: floating amethyst clusters/NoAI crystals above
+  a dais, purple stained-glass runic path inlays, candles/end rods, lectern,
+  bookshelf ring — not four amethyst full blocks in a row on the floor.
+
+## 7. Art-critic pass
 
 When a vision-capable helper or art critic is available (for example Gemini
 3.8 Flash at medium effort), capture before/after views and ask for a short
@@ -98,6 +118,8 @@ variation, theme. Fix the top 3 mismatches before the final report.
 - [ ] Balconies/overhangs have corbels/brackets/joists; nothing floats
 - [ ] No glass floors/ceilings (skylight exception)
 - [ ] Entrance and back doors are clear and walkable before furnish
+- [ ] Main entrance at primary front bay; back door secondary/discreet
+- [ ] Decoration mixes small blocks + entities/effects, not full blocks only
 - [ ] Roof silhouette varied (dormers/chimneys/finials); no crude gold corner blocks
 - [ ] Asymmetry/organic variation present but coherent
 - [ ] Functional blocks (enchanting/armory/storage/bedrooms) have themed decor

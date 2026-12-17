@@ -92,6 +92,12 @@ never invent a tool.
   windows (double lancet/rose/clerestory); treasury/vault/underground
   armory/occult chamber may stay intentionally dark with real partitions;
   no unintended blind walls.
+- **Entrance hierarchy + decoration mix** (`art-direction.md`): main entrance
+  at the primary front bay (under balcony/arch, with approach stairs/porch),
+  never a quick rear hole; back/service door secondary. Decorate with small
+  blocks + entities + effects (slabs/buttons/candles/end rods/panes/amethyst,
+  NoAI floating displays/item frames/armor stands, particles/light) — full
+  blocks only read random.
 - **Non-rectangular geometry is voxelized in slices.** Never assume 45°:
   slopes are rational runs (2:3, 3:5, 1:4), curves are tables, organic forms
   are per-slice spans (`geometry-organic.md`). A box is a failure mode, not a

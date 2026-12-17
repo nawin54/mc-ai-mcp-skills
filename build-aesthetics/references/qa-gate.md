@@ -9,6 +9,8 @@ table with evidence. `verify_plan` checks ids only; geometry/state checks need
 | Ground attachment | `get_block` at `y-1` under plinth, overhangs, balconies, entrance, trees | No floating mass; supports exist |
 | Exterior structural plausibility | `get_block`/`scan_region` under balconies/overhangs; floor/ceiling planes | Corbels/brackets/joists exist; no glass floors/ceilings (skylight exception); walls 2+ deep |
 | Entrance / back door clearance | Walk/read path from outside through front and back doors before furnishing | Both entrances open and walkable; no retained old wall blocks |
+| Entrance hierarchy | Check main entrance at primary front bay (under balcony/arch) vs rear service door | Front reads as main approach; back door secondary/discreet |
+| Decoration mix | Check rooms use small blocks/entities/effects, not only full blocks | Layered detail (candles/end rods/panes/NoAI displays/particles) |
 | Window / room plan | Room-by-room check: living wings/halls/bedrooms/library have windows; dark rooms intentional | No unintended blind walls; dark rooms (treasury/vault/armory/occult) partitioned |
 | Art direction / scale | Compare fixture size vs ceiling height/room volume; themed vignettes; variation | Chandeliers/chains/beams where tall; enchanting/armory/storage themed; asymmetry present, not toy-like |
 | Furnishing density | Check each room has focal zone + secondary vignette vs volume | No empty hall/one-bookshelf room in a grand space |
