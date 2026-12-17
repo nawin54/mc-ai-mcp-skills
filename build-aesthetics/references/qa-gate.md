@@ -7,6 +7,11 @@ table with evidence. `verify_plan` checks ids only; geometry/state checks need
 | Check | How | Pass condition |
 |---|---|---|
 | Ground attachment | `get_block` at `y-1` under plinth, overhangs, balconies, entrance, trees | No floating mass; supports exist |
+| Exterior structural plausibility | `get_block`/`scan_region` under balconies/overhangs; floor/ceiling planes | Corbels/brackets/joists exist; no glass floors/ceilings (skylight exception); walls 2+ deep |
+| Entrance / back door clearance | Walk/read path from outside through front and back doors before furnishing | Both entrances open and walkable; no retained old wall blocks |
+| Window / room plan | Room-by-room check: living wings/halls/bedrooms/library have windows; dark rooms intentional | No unintended blind walls; dark rooms (treasury/vault/armory/occult) partitioned |
+| Art direction / scale | Compare fixture size vs ceiling height/room volume; themed vignettes; variation | Chandeliers/chains/beams where tall; enchanting/armory/storage themed; asymmetry present, not toy-like |
+| Furnishing density | Check each room has focal zone + secondary vignette vs volume | No empty hall/one-bookshelf room in a grand space |
 | Seam / soffit | `get_block`/`scan_region` along wall-top <-> roof/eave | No 1-block air row; overhang has upside-down stairs/bottom slab/full block/cornice |
 | Bay rhythm | `get_block`/`scan_region` on buttress/column columns vs window columns | Piers on solid wall between windows; no glass overlap; offsets consistent |
 | Wall/fence connectivity | `get_block`/`scan_region` on wall/fence runs | Runs connect; no isolated posts |

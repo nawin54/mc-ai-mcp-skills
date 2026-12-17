@@ -47,7 +47,9 @@ never invent a tool.
    debug-stick fixes (never break/replace a block just to change its facing),
    `copy_region`+`paste_clipboard` to repeat modules instead of re-tracing
    them, `move_region` to relocate (undo restores both halves), `undo_last` for
-   regressions. `capture_view` at start and end only.
+   regressions. Run the **art-direction pass** (`art-direction.md`) and the
+   **QA gate** (`qa-gate.md`) before reporting done. `capture_view` at start
+   and end only.
 
 ## Non-negotiables
 
@@ -73,6 +75,23 @@ never invent a tool.
   scan the site for leftovers. Use `clear_entities` (v0.17.0) for item drops /
   XP orbs / trapped mobs (default item + experience_orb; named entities kept
   unless `include_named:true`).
+- **Art direction before detail** (`art-direction.md`): detail must match
+  room volume/ceiling height (chandelier clusters/chains/beams, not only
+  tiny lanterns); 2+ wall depth with window lintel/arch/trim; floor inlays,
+  not bare planks; avoid perfect symmetry/math-only massing — vary roof
+  silhouette and add deliberate asymmetry; themed vignettes around
+  functional blocks (enchanting dais/runic path/purple glass/amethyst,
+  armory/storage/bedrooms).
+- **Structural plausibility**: balconies/overhangs need corbels/brackets or
+  joists (no floating slabs/fence); no glass floors/ceilings (glass only
+  windows/skylights); check exterior wall/window alignment after adding
+  floors; entrance and back doors must be clear and walkable before
+  furnishing; keep material palette coherent (dark oak railings with dark
+  oak, etc.).
+- **Room-by-room window plan**: living wings/halls/bedrooms/library get
+  windows (double lancet/rose/clerestory); treasury/vault/underground
+  armory/occult chamber may stay intentionally dark with real partitions;
+  no unintended blind walls.
 - **Non-rectangular geometry is voxelized in slices.** Never assume 45°:
   slopes are rational runs (2:3, 3:5, 1:4), curves are tables, organic forms
   are per-slice spans (`geometry-organic.md`). A box is a failure mode, not a
@@ -101,6 +120,12 @@ never invent a tool.
 
 ## Version notes
 
+- **Skill rules update 2026-12-17:** added `art-direction.md` (scale/detail
+  density, structural plausibility, asymmetry/organic variation, themed
+  functional blocks, room-by-room window plan) and expanded `qa-gate.md`
+  (exterior structural plausibility, entrance/back-door clearance, window
+  plan, art direction, furnishing density). Use an art-critic pass (vision
+  helper, e.g. Gemini 3.8 Flash medium) when available.
 - **v0.17.0+ (this file) — 50 tools:** v0.16.0's 49 tools plus
   `clear_entities` (remove item drops/XP orbs/trapped mobs in a box; default
   `minecraft:item` + `minecraft:experience_orb`, named preserved unless
@@ -147,6 +172,7 @@ never invent a tool.
 | [references/workflow-loop.md](references/workflow-loop.md) | always — phases, shared numbers, budgets, error recovery, adapter gaps |
 | [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 50 tools grouped by job |
 | [references/qa-gate.md](references/qa-gate.md) | final QA gate before reporting done (seams, bay rhythm, connectivity, cleanup, evidence) |
+| [references/art-direction.md](references/art-direction.md) | art-direction pass: scale/detail, structural plausibility, asymmetry, themed rooms, window plan |
 | [references/geometry-organic.md](references/geometry-organic.md) | arbitrary angles, curves, arches, statues, cliffs, trees (slice method) |
 | [references/ground-attach.md](references/ground-attach.md) | site survey, foundations, anti-floating checks, floating exceptions |
 | [references/reference-to-build.md](references/reference-to-build.md) | building from screenshots/reference images |

@@ -1,0 +1,105 @@
+# Art direction — build like an architect, not a grid filler
+
+The difference between a generated build and a designed one is **intent at the
+right scale**: detail sized to the volume, structure that could stand up,
+and a composition that is not just symmetry. Run this pass before detail and
+again before the final report.
+
+## 1. Scale and detail density
+
+- **Match detail to volume.** A 30-block-high hall cannot be lit by a grid of
+  single 1-block lanterns — they read as dots. Use chandelier clusters,
+  chains, beams/corbels, hanging lantern groups, or hidden light blocks.
+- **2+ block wall depth** on large castles: recess windows 1-2, add
+  sill/lintel/arch/window trim; a bare rectangular cut in a 1-block wall
+  reads flat and repetitive.
+- **Floor patterns**: plank runs alone read cheap in big rooms. Add borders,
+  inlays (jade/dark prismarine), checker/parquet bands, runners, and rugs;
+  keep the pattern legible from the room's main sightline.
+- **Furnishing density vs room volume**: an empty hall with one bookshelf row
+  and one table looks unfinished. Give each room a focal zone (throne, altar,
+  table, bed, enchanting dais) plus secondary vignettes.
+- **Avoid copy-paste bays**: vary pilasters, banners, window groups, and
+  accents; repetition should be a rhythm, not a stamp.
+
+## 2. Structural plausibility
+
+- **Balconies/overhangs need support**: corbels, brackets, joists, pillars or
+  beams under the slab/overhang. A floating slab with hanging fence posts
+  reads as scaffolding, not a castle balcony.
+- **No glass as floor/ceiling** (except a deliberate skylight): floor and
+  ceiling planes use solid materials (planks, stone, slabs, stairs). Glass is
+  for windows; a glass floor between stories looks impossible and cuts across
+  window openings from outside.
+- **Check from outside and below**: after adding floors/decks, inspect the
+  exterior wall/window alignment; a new floor line must not slice through the
+  middle of a window or leave a blind wall.
+- **Entrance and back doors must be walkable** before decorating: remove any
+  retained old wall segments, verify doorways/openings from outside to
+  inside, and check the service/back door too.
+- **Material coherence**: railings/fences/trim match the palette (dark oak
+  with dark oak, deepslate with deepslate); bright oak against dark stone/wood
+  reads as a different building.
+
+## 3. Asymmetry and organic variation
+
+- **Beauty is not symmetry alone.** Perfect 1:1 gables, identical roof tiers,
+  and evenly spaced gold blocks look mathematical/toy-like.
+- Vary the roof silhouette: dormers, chimneys, different slopes, a broken
+  gable, a side turret, a finial/spire ornament instead of a raw gold block.
+- Offset masses and bays deliberately; let one wing be taller/wider; add a
+  small annex, stair turret, or buttress cluster to break the envelope.
+- Keep coherence: asymmetry should read as a design choice, not random noise.
+
+## 4. Themed functional blocks
+
+- **Enchanting area**: keep the mechanics valid (15+ bookshelves within 2
+  blocks horizontally and 0-1 vertically of the table, 1-block gap, no
+  blocking blocks), then decorate: raised dais, purple stained-glass inlay or
+  runic path, crying obsidian/amethyst accents, candles/end rods, lectern,
+  carpet. It should read as a magical workshop, not a default starter ring.
+- **Armory/storage/treasury**: chests, barrels, racks, armor stands with
+  complete armor sets, item frames with weapons/treasure; add labeled
+  partitions and enough light to read the contents.
+- **Bedrooms**: real bed, bedside table, wardrobe/chest, carpet, lantern,
+  banner; royal master suite vs guest rooms should differ in scale.
+- **Dark rooms are allowed when intentional**: treasury/vault, underground
+  armory, occult/alchemist chamber may stay windowless and moody — but give
+  them real partitions, beams and a reason; do not leave living wings blind.
+
+## 5. Window and room plan (before furnishing)
+
+Write a room-by-room opening plan first:
+
+| Room type | Windows | Notes |
+|---|---|---|
+| Living wings / halls / bedrooms / library / study | double lancet, rose, or clerestory windows | open to exterior; no blind walls |
+| Kitchen / banquet | windows + vents | light for work; smoke/vent feature |
+| Treasury / vault / underground armory / occult chamber | none or slit | intentionally dark, real partitions |
+| Storage loft | small high window or vent | dark but ventilated |
+
+Check every exterior face: a long blind wall with only fake buttresses and
+tiny lanterns reads as a warehouse/prison. If a wall is intentionally blank,
+give it a strong feature (banner, carving, buttress rhythm, climbing ivy,
+large window group).
+
+## 6. Art-critic pass
+
+When a vision-capable helper or art critic is available (for example Gemini
+3.8 Flash at medium effort), capture before/after views and ask for a short
+critique: scale/detail, structural plausibility, window plan, symmetry vs
+variation, theme. Fix the top 3 mismatches before the final report.
+
+## Art-direction checklist
+
+- [ ] Fixture scale matches ceiling height/room volume (chandeliers/chains/beams, not only tiny lanterns)
+- [ ] Window heads have lintel/arch/trim; large walls have depth
+- [ ] Floors have intentional pattern/inlay; no bare plank expanse in a grand room
+- [ ] Balconies/overhangs have corbels/brackets/joists; nothing floats
+- [ ] No glass floors/ceilings (skylight exception)
+- [ ] Entrance and back doors are clear and walkable before furnish
+- [ ] Roof silhouette varied (dormers/chimneys/finials); no crude gold corner blocks
+- [ ] Asymmetry/organic variation present but coherent
+- [ ] Functional blocks (enchanting/armory/storage/bedrooms) have themed decor
+- [ ] Room-by-room window plan honored; dark rooms intentional and partitioned
+- [ ] Furnishing density matches room volume (focal zone + secondary vignettes)

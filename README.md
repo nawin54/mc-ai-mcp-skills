@@ -32,6 +32,7 @@ build-aesthetics/
 │   ├── workflow-loop.md         # phases, shared site numbers, budgets, adapters
 │   ├── tool-map.md              # all 50 tools grouped by job, key params
 │   ├── qa-gate.md               # final QA gate before reporting done
+│   ├── art-direction.md         # scale/detail, structural plausibility, asymmetry, window plan
 │   ├── geometry-organic.md      # arbitrary angles, curves, arches, statues, cliffs
 │   ├── ground-attach.md         # foundations, anti-floating checks, exceptions
 │   ├── reference-to-build.md    # screenshots/reference images → voxel plans
