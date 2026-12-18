@@ -185,6 +185,7 @@ never invent a tool.
 | [references/art-direction.md](references/art-direction.md) | art-direction pass: scale/detail, structural plausibility, asymmetry, themed rooms, window plan |
 | [references/style-atlas.md](references/style-atlas.md) | 17 Minecraft architectural styles: silhouette, roof, palette, windows, motifs, lighting, anti-patterns |
 | [references/build-taxonomy.md](references/build-taxonomy.md) | 15 intent categories (insane/easy/functional/survival/fantasy/etc.) with pros/cons and intent x style search matrix |
+| [references/style-scout.md](references/style-scout.md) | auto-research loop: SearXNG/API search -> cache -> style proposals -> review before atlas |
 | [references/geometry-organic.md](references/geometry-organic.md) | arbitrary angles, curves, arches, statues, cliffs, trees (slice method) |
 | [references/ground-attach.md](references/ground-attach.md) | site survey, foundations, anti-floating checks, floating exceptions |
 | [references/reference-to-build.md](references/reference-to-build.md) | building from screenshots/reference images |
