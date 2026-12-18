@@ -90,6 +90,17 @@ never invent a tool.
   floors; entrance and back doors must be clear and walkable before
   furnishing; keep material palette coherent (dark oak railings with dark
   oak, etc.).
+- **Exterior parity + courtyard + tall-volume QA** (`art-direction.md` §7):
+  exterior elevations must be as articulated as the interior (pilasters,
+  recessed window surrounds, banding, cornice, roof parapets/roof lanterns —
+  no flat brick box with blank roof); domed styles need a tall drum, dominant
+  dome (gilded default; oxidized copper only weathered variant) and projecting
+  apse; courtyards need an eye-level fountain/well focal point, path, layered
+  planting with varied tree heights and enclosing wall; tall halls/domes need
+  chandeliers/sconces/upper-vault lights, not only floor lanterns; vertical
+  piers only (no inward-canted columns), aligned beams/soffits, no unsupported
+  raised walkways; blend cracked/polished/mossy surface variants; finish
+  exterior silhouette + courtyard core before deep interior detail.
 - **Room-by-room window plan**: living wings/halls/bedrooms/library get
   windows (double lancet/rose/clerestory); treasury/vault/underground
   armory/occult chamber may stay intentionally dark with real partitions;
@@ -135,6 +146,13 @@ never invent a tool.
 
 ## Version notes
 
+- **Skill rules update 2026-12-19 (v32, benchmark calibration):** applied the
+  blind A/B paper-round judge feedback: added `art-direction.md` §7 exterior
+  parity, dome/drum + sanctuary hierarchy, courtyard eye-level legibility,
+  tall-volume lighting, geometry/soffit pitfalls, surface variation and
+  time-box order; added matching rows to `qa-gate.md`; hardened §19 Byzantine
+  (tall drum, dominant gilded dome default, projecting apse, squat-hall
+  anti-patterns); added exterior parity/courtyard/tall-volume non-negotiable.
 - **Skill rules update 2026-12-18:** research sweep (95 SearXNG queries, 62
   pages reviewed from 31 domains) added 14 styles to `style-atlas.md`
   (17 → 31: baroque, Byzantine, Greco-Roman, Indian temple, Mayan, Korean

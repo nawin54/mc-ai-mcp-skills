@@ -111,7 +111,39 @@ Full blocks alone read as random block placement. Layer:
   scatter full blocks randomly at one level. Give the area a focal point and
   readable path.
 
-## 7. Art-critic pass
+## 7. Exterior parity, courtyard legibility & tall-volume QA (2026-12-18 benchmark calibration)
+
+- **Exterior detail parity:** the exterior must be as articulated as the interior.
+  Add pilasters/buttresses, recessed arched windows with surrounds, stone/brick
+  banding, cornice/corbel bands, roof parapets/tile texture/secondary domes or
+  roof lanterns. A flat brick hall under a blank roof plane reads generic — check
+  the hero silhouette from **4 elevated corners** plus eye-level sides before
+  reporting done.
+- **Dome/drum + sanctuary hierarchy (Byzantine/domed styles):** the dome is the
+  landmark — tall octagonal drum with cardinal windows, dome clearly larger than
+  a boxy nave, squinches/pendentives under the drum, and a projecting east apse
+  that shows nave → narthex → sanctuary from outside. Default gilded/gold dome;
+  oxidized copper is a weathered variant only when the brief allows. Ban squat
+  low-drum brick boxes and disjointed stepped roofs.
+- **Courtyard/landscape legibility:** give the courtyard an eye-level focal point
+  (fountain/well — make the water feature unmistakable), a defined path, layered
+  planting with varied tree heights, and an enclosing wall/peristyle. Check it
+  from the approach sightline — "visible in topdown only" is a fail.
+- **Tall-volume lighting:** in domes, vaults, and tall halls, 6-8 block floor
+  lanterns are not enough — add chandelier clusters, aisle-column sconces/
+  candelabra, and hidden lights for the upper vault/perimeter corners; run a
+  dark-corner check at eye level.
+- **Geometry pitfalls:** use vertical piers/columns — no inward-canted diagonal
+  columns that block sightlines; keep ceiling beams/soffits aligned and regular;
+  no raised walkways outside the courtyard boundary without structural support.
+- **Surface variation:** blend cracked/polished/mossy variants (stone, brick,
+  andesite) across large walls and interiors to avoid monolithic brick/stone
+  expanses; vary perimeter wall segments so repetition doesn't read as a stamp.
+- **Time-box order:** under a tight budget finish the exterior silhouette +
+  courtyard core before deep interior furnishing; then return to interior
+  detail. Never trade a flat exterior for interior richness.
+
+## 8. Art-critic pass
 
 When a vision-capable helper or art critic is available (for example Gemini
 3.8 Flash at medium effort), capture before/after views and ask for a short
@@ -135,3 +167,10 @@ variation, theme. Fix the top 3 mismatches before the final report.
 - [ ] Functional blocks (enchanting/armory/storage/bedrooms) have themed decor
 - [ ] Room-by-room window plan honored; dark rooms intentional and partitioned
 - [ ] Furnishing density matches room volume (focal zone + secondary vignettes)
+- [ ] Exterior elevation detail matches interior (pilasters, recessed window surrounds, banding, cornice, roof parapets/roof lanterns); no flat brick box + blank roof
+- [ ] Domed styles: tall drum + dominant dome + projecting apse/sanctuary readable from outside; gilded dome default (oxidized copper only as weathered variant)
+- [ ] Courtyard/landscape legible at eye level: unmistakable fountain/well focal point, path, layered planting with varied tree heights, enclosing wall/peristyle
+- [ ] Tall-volume lighting reaches upper vault/dome perimeter corners (chandeliers, sconces, hidden lights — not only floor lanterns)
+- [ ] Vertical piers/columns only (no inward-canted columns); beams/soffits aligned; no unsupported raised walkways outside the courtyard
+- [ ] Surface variation blended across large walls (cracked/polished/mossy variants); perimeter bays not a repeated stamp
+- [ ] Time-box order followed: exterior silhouette + courtyard core finished before deep interior furnishing

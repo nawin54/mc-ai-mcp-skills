@@ -387,24 +387,38 @@ window/opening pattern, and 3 hero motifs. Never mix four styles on one facade.
 ## 19. Byzantine / Orthodox (Cross-in-Square)
 
 - **Confidence:** medium-high — `MinePilot` chapel layout + search listings.
+  Calibrated against a 2026-12-18 blind A/B build (see "Calibration" under
+  Research trail).
 - **Massing:** cross-in-square plan; central crossing under a dome carried on
   four piers; side wings and three rounded apses at the rear; low entrance
   narthex in front; lower volumes around the dome (example footprint
-  47×43×31).
-- **Roof:** stepped/rounded central dome on a drum (circle tables in
+  47×43×31). **The dome is the landmark** — tall octagonal drum with cardinal
+  windows, dome clearly larger than a boxy nave, squinches/pendentives under
+  the drum, and a projecting east apse that reads from outside (nave → narthex
+  → sanctuary). Never a squat low-drum brick hall.
+- **Roof:** stepped/rounded central dome on a tall drum (circle tables in
   `geometry-organic.md`); half-domes over the apses; dome sits over the main
-  crossing, not the front.
+  crossing, not the front. **Default gilded/gold dome**; oxidized copper is a
+  weathered variant only when the brief allows it.
 - **Palette:** brick/red_terracotta/stone_bricks walls with pale stone bands
-  (quartz/calcite/white_concrete); gold mosaic interior (gold_block,
-  glowstone hidden, yellow/blue glass); deep blue accents.
-- **Openings:** round arches, high windows around the dome drum, arched
-  narthex doors, small deep-set side windows.
+  (quartz/calcite/white_concrete) and blended cracked/polished/mossy variants;
+  gold mosaic interior (gold_block, glowstone hidden, yellow/blue glass);
+  deep blue accents.
+- **Openings:** round arches (striped voussoirs welcome), high windows around
+  the dome drum, arched narthex doors, small deep-set side windows; recessed
+  arches with surrounds and pilasters/banding on all exterior faces.
 - **Motifs:** central dome + drum, four piers, three apses, brick-and-pale
-  band masonry, gold mosaic, hanging chandeliers/oil lamps.
+  band masonry, gold mosaic, hanging chandeliers/oil lamps, clear
+  pews/iconostasis/altar zoning inside.
 - **Lighting:** warm gold interior with hidden fixtures, drum clerestory
-  light; restrained exterior.
+  light, aisle-column sconces/candelabra and upper vault/dome perimeter lights
+  (not just low floor lanterns); restrained exterior.
 - **Anti-patterns:** rectangular basilica without a dome, gothic pointed
-  arches/spires, flat roof, off-center dome, bare brick boxes.
+  arches/spires, flat roof, off-center dome, bare brick boxes; squat
+  low-drum brick hall, dome smaller than the nave, low oxidized-copper dome
+  treated as default, apse hidden inside only, flat brick facades with blank
+  roof planes, disjointed stepped roofs, inward-canted piers blocking
+  sightlines, underlit vault.
 - **Source:** `myminepilot.com/builds/byzantine-cross-dome-chapel`;
   `planetminecraft.com/projects/tag/byzantine/` (search listing).
 
@@ -690,3 +704,11 @@ window/opening pattern, and 3 hero motifs. Never mix four styles on one facade.
   pass). Per-source outcomes and rejected links: `style-research-2026-12.md`.
 - **Earlier pass:** 14 WebSearch queries + 3 ImageSearch queries + 3
   vision-helper analyses (taxonomy and style-atlas v1).
+- **2026-12-18 benchmark calibration:** a blind A/B build of the Byzantine
+  chapel + walled courtyard brief (same model/prompt, 45 min, 3 judges) showed
+  the earlier v31 entry produced a squat brick hall with a low oxidized-copper
+  dome, flat facades and an illegible courtyard (mean 6.43 vs 8.22 for the
+  prior skill). The judges rewarded tall layered massing, gilded dome over a
+  drum, striped voussoir arches, courtyard focal point and lighting. The
+  lesson is encoded in §19 and `art-direction.md` §7; treat confidence tags as
+  starting points and enforce proportions + anti-patterns before detail.

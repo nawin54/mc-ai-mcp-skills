@@ -17,6 +17,12 @@ table with evidence. `verify_plan` checks ids only; geometry/state checks need
 | Seam / soffit | `get_block`/`scan_region` along wall-top <-> roof/eave | No 1-block air row; overhang has upside-down stairs/bottom slab/full block/cornice |
 | Bay rhythm | `get_block`/`scan_region` on buttress/column columns vs window columns | Piers on solid wall between windows; no glass overlap; offsets consistent |
 | Wall/fence connectivity | `get_block`/`scan_region` on wall/fence runs | Runs connect; no isolated posts |
+| Exterior detail parity | Compare exterior elevations from 4 elevated corners + eye-level sides (`capture_view` or client captures) vs interior richness | Pilasters/buttresses, recessed window surrounds, banding, cornice/corbel bands, roof parapets/tile texture/roof lanterns; no flat brick hall + blank roof recording "exterior done" |
+| Dome / sanctuary hierarchy | Check skyline proportions and east end from outside | Tall drum + dominant dome (gilded default; oxidized copper only weathered variant); projecting apse/sanctuary reads outside; no squat low-drum box |
+| Courtyard legibility | Inspect from approach eye-level and elevated views | Unmistakable fountain/well focal point at eye level, defined path, layered planting with varied tree heights, enclosing wall/peristyle |
+| Tall-volume lighting | Dark-corner check at eye level + upper vault/dome perimeter | Chandelier clusters, aisle sconces/candelabra, hidden upper lights; vault/perimeter corners not underlit (6-8 floor lanterns insufficient) |
+| Geometry alignment | `get_block`/`scan_region` on columns, beams/soffits, raised walkways | Vertical piers only (no inward-canted columns blocking sightlines); beams/soffits aligned; no unsupported raised walkway outside courtyard |
+| Surface variation | `scan_region palette`/samples across large walls and perimeter | Cracked/polished/mossy variants blended; no monolithic brick/stone expanse or stamped repeated perimeter bays |
 | Cleanup | `scan_region`/`find_blocks` for dirt/planks/lantern/test blocks; `clear_entities` for drops/orbs/trapped mobs | No test/scaffold leftovers; drops/orbs cleared (named entities kept unless intended) |
 | Palette / lighting | `find_blocks` accent/foundation; `scan_region palette`; light spacing | Palette matches plan; lights every 6-8 blocks; no random patches |
 | Plan verification | `verify_plan` with the applied ops/cells | PASS (0 mismatches) |
