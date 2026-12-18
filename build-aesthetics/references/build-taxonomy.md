@@ -276,7 +276,7 @@ Use these query patterns to research any style at any intent:
 
 ## Research scope and scaling
 
-This pass used **8 WebSearch queries (~47 result links)** plus **3 ImageSearch
+This pass used **14 WebSearch queries (~80 result links)** plus **3 ImageSearch
 queries (30 image candidates)** and earlier **vision-helper analyses**
 (Nordic/desert/industrial references, critique screenshots). The image tool
 caps results per query and web search caps results per call, so 30,000
