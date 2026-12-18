@@ -33,6 +33,7 @@ build-aesthetics/
 │   ├── tool-map.md              # all 50 tools grouped by job, key params
 │   ├── qa-gate.md               # final QA gate before reporting done
 │   ├── art-direction.md         # scale/detail, structural plausibility, asymmetry, window plan
+│   ├── style-atlas.md           # 17 Minecraft styles: silhouette, palette, roof, windows, motifs
 │   ├── geometry-organic.md      # arbitrary angles, curves, arches, statues, cliffs
 │   ├── ground-attach.md         # foundations, anti-floating checks, exceptions
 │   ├── reference-to-build.md    # screenshots/reference images → voxel plans

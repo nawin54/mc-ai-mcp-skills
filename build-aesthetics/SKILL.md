@@ -105,6 +105,10 @@ never invent a tool.
 - **Reference images are design briefs.** Extract style, silhouette,
   proportions, palette and 2-3 hero motifs; build blockout first, compare,
   then detail (`reference-to-build.md`). Do not promise 1:1 reproduction.
+  Choose the primary style language from `style-atlas.md` (17 styles:
+  medieval, gothic, Tudor, Japanese castle, Chinese imperial, Nordic,
+  Mediterranean, desert/Islamic, steampunk, elven, ruins, rustic, modern,
+  alpine, underwater, nether, oriental-industrial fusion).
 - **3–5 base materials + 1 accent**, picked before placing. One accent per
   sightline.
 - **1-block relief everywhere**: recessed windows, proud columns, eave
@@ -179,6 +183,7 @@ never invent a tool.
 | [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 50 tools grouped by job |
 | [references/qa-gate.md](references/qa-gate.md) | final QA gate before reporting done (seams, bay rhythm, connectivity, cleanup, evidence) |
 | [references/art-direction.md](references/art-direction.md) | art-direction pass: scale/detail, structural plausibility, asymmetry, themed rooms, window plan |
+| [references/style-atlas.md](references/style-atlas.md) | 17 Minecraft architectural styles: silhouette, roof, palette, windows, motifs, lighting, anti-patterns |
 | [references/geometry-organic.md](references/geometry-organic.md) | arbitrary angles, curves, arches, statues, cliffs, trees (slice method) |
 | [references/ground-attach.md](references/ground-attach.md) | site survey, foundations, anti-floating checks, floating exceptions |
 | [references/reference-to-build.md](references/reference-to-build.md) | building from screenshots/reference images |
