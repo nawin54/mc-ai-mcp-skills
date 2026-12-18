@@ -49,4 +49,8 @@ specific floating site). "I want it to look cool" is not permission to float.
 - Still add believable anchors when the style allows: chains, energy beams,
   docks, or a carved underside; a floating slab with a flat bottom reads as a
   bug.
+- For a **sky/floating island** specifically: prefer ocean or low elevation
+  (survivable fall + room under the build limit), keep the outline irregular,
+  and taper a thick dirt/stone underside into a rock/root keel with hanging
+  vines — see `style-atlas.md` §28.
 - Record the exception in the final report (what floats and why).

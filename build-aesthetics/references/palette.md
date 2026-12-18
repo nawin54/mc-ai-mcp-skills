@@ -38,6 +38,25 @@ Rules of thumb:
 - White hotel palette is for 5+ floors: large surfaces need a calm palette,
   or the building reads busy from distance.
 
+## Palette idioms from 2026-12 surveys (sources in `style-research-2026-12.md`)
+
+- **Cyberpunk:** black_concrete/obsidian/crying_obsidian + clay/gray_concrete
+  mid-tones; limit bright accents to 1-2 (cyan + magenta: sea_lantern, magma)
+  and let dark blocks dominate (`BlockBlend`).
+- **Indian temple:** terracotta + orange_terracotta + chiseled_red_sandstone
+  + brown_concrete + gold accent (`Bloxelizer` block counts).
+- **Wild West:** mangrove timber + granite base + black_concrete frames +
+  waxed_exposed_cut_copper trim; don't substitute acacia/spruce; unwaxed
+  copper keeps oxidizing.
+- **Ice palace:** packed_ice/blue_ice + calcite/white_concrete + snow +
+  cyan/light_blue glass + sea lantern.
+- **Brutalist:** gray_concrete/light_gray_concrete + stone/andesite/deepslate
+  texture variance + iron_bars; one colour family, no gold ornament.
+- **Dwarven hall:** polished_deepslate/blackstone + andesite/stone_bricks +
+  gold accents + magma_block with obsidian kerbs.
+- **Hobbit burrow:** grass/moss/dirt/coarse_dirt + cobble/stone_bricks face +
+  oak/spruce door + flowers and vines.
+
 ## Paths, ground, and edging
 
 - Path: `minecraft:dirt_path` replacing grass with `replace_blocks` along the

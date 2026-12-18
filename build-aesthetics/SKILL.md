@@ -57,7 +57,9 @@ never invent a tool.
   floating/sky structure (or names a floating site), every mass, arch,
   balcony, bridge and decoration must reach the ground or a supported
   structure. Survey `y-1` under overhangs; fix floaters with pillars,
-  brackets, roots or walls (`ground-attach.md`).
+  brackets, roots or walls (`ground-attach.md`). A sky/floating island is
+  the explicit exception — confirm it, then follow `style-atlas.md` §28
+  (irregular outline, tapered dirt/rock keel, ocean/low site).
 - **Seal every seam (no slab/eave gap).** Before closing a roof, check the
   wall-top <-> roof/eave junction: no 1-block air row between wall and roof;
   support overhangs with upside-down stairs, bottom slabs, full blocks or a
@@ -105,10 +107,13 @@ never invent a tool.
 - **Reference images are design briefs.** Extract style, silhouette,
   proportions, palette and 2-3 hero motifs; build blockout first, compare,
   then detail (`reference-to-build.md`). Do not promise 1:1 reproduction.
-  Choose the primary style language from `style-atlas.md` (17 styles:
+  Choose the primary style language from `style-atlas.md` (31 styles:
   medieval, gothic, Tudor, Japanese castle, Chinese imperial, Nordic,
   Mediterranean, desert/Islamic, steampunk, elven, ruins, rustic, modern,
-  alpine, underwater, nether, oriental-industrial fusion).
+  alpine, underwater, nether, oriental-industrial fusion; 2026 additions:
+  baroque, Byzantine, Greco-Roman, Indian temple, Mayan, Korean hanok,
+  brutalist, wild west, tropical, ice palace, sky island, dwarven hall,
+  hobbit burrow, cyberpunk).
 - **3–5 base materials + 1 accent**, picked before placing. One accent per
   sightline.
 - **1-block relief everywhere**: recessed windows, proud columns, eave
@@ -130,6 +135,15 @@ never invent a tool.
 
 ## Version notes
 
+- **Skill rules update 2026-12-18:** research sweep (95 SearXNG queries, 62
+  pages reviewed from 31 domains) added 14 styles to `style-atlas.md`
+  (17 → 31: baroque, Byzantine, Greco-Roman, Indian temple, Mayan, Korean
+  hanok, brutalist, wild west, tropical, ice palace, sky island, dwarven
+  hall, hobbit burrow, cyberpunk), enriched existing entries, and added
+  corbel-arch/cliff-terrace, bridge, dungeon pacing and pixel-art rules
+  (`style-research-2026-12.md`). `style_scout.py --print` now survives
+  non-ASCII output on Windows consoles; README documents the `npx skills
+  add nawin54/mc-ai-mcp-skills` install.
 - **Skill rules update 2026-12-17:** added `art-direction.md` (scale/detail
   density, structural plausibility, asymmetry/organic variation, themed
   functional blocks, room-by-room window plan) and expanded `qa-gate.md`
@@ -183,9 +197,10 @@ never invent a tool.
 | [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 50 tools grouped by job |
 | [references/qa-gate.md](references/qa-gate.md) | final QA gate before reporting done (seams, bay rhythm, connectivity, cleanup, evidence) |
 | [references/art-direction.md](references/art-direction.md) | art-direction pass: scale/detail, structural plausibility, asymmetry, themed rooms, window plan |
-| [references/style-atlas.md](references/style-atlas.md) | 17 Minecraft architectural styles: silhouette, roof, palette, windows, motifs, lighting, anti-patterns |
+| [references/style-atlas.md](references/style-atlas.md) | 31 Minecraft architectural styles: silhouette, roof, palette, windows, motifs, lighting, anti-patterns, confidence |
 | [references/build-taxonomy.md](references/build-taxonomy.md) | 15 intent categories (insane/easy/functional/survival/fantasy/etc.) with pros/cons and intent x style search matrix |
 | [references/style-scout.md](references/style-scout.md) | auto-research loop: SearXNG/API search -> cache -> style proposals -> review before atlas |
+| [references/style-research-2026-12.md](references/style-research-2026-12.md) | 2026-12-18 sweep evidence: 62 sources, what each changed, blocked/rejected links |
 | [references/geometry-organic.md](references/geometry-organic.md) | arbitrary angles, curves, arches, statues, cliffs, trees (slice method) |
 | [references/ground-attach.md](references/ground-attach.md) | site survey, foundations, anti-floating checks, floating exceptions |
 | [references/reference-to-build.md](references/reference-to-build.md) | building from screenshots/reference images |

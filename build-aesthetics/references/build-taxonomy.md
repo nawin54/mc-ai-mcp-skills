@@ -35,6 +35,10 @@ Classify a request by **intent** first, then by **style** (`style-atlas.md`):
   symmetry; sub-structures at human scale; plan zones and circulation;
   structural supports (piers/corbels) under suspended masses; detail density
   increases near the hero view; use art-direction + QA gate.
+- **Scale reality check (2026 refs):** 218 catalogued castles range from
+  486 to 6,443,309 blocks, median under 67,605 (`Bloxelizer`). Pick a size
+  band before blockout; a "mega" build that is just an enlarged box loses
+  the human-scale detail that sells it.
 - **When not to:** small survival early-game; low block budget; when no
   clear silhouette idea.
 
@@ -83,6 +87,10 @@ Classify a request by **intent** first, then by **style** (`style-atlas.md`):
 - **Design rules:** plan expansion axis; separate public/private/logistics;
   hide farms behind facades; keep a clear entrance and courtyard; leave
   room for future wings; use consistent palette across phases.
+- **Module growth (2026 ref):** expand in connected modules — mine entrance,
+  storage, portal room, dock, barn, tower — so the base grows naturally
+  (`MinePilot`). Treehouse rule: leaves decay past 6 blocks from a log, so
+  keep canopy trunk logs (`CurseForge`).
 - **When not to:** one-off artistic builds.
 
 ## 5. Architectural Style Builds
@@ -114,6 +122,13 @@ Classify a request by **intent** first, then by **style** (`style-atlas.md`):
 - **Design rules:** define a story beat per zone; use landmarks and sight
   lines; guide player path with light/color/terrain; keep functional
   gameplay elements; QA gate for accessibility; avoid random prop scatter.
+- **Dungeon pacing (2026 ref, `Minecraft.How`):** difficulty rises with
+  depth — ground-floor entrance hints at danger, corridors with minor traps,
+  then spawner rooms, final chamber the real threat. 2-3 storeys give
+  vertical interest; dead-end branches build tension; Y 16-40 fits natural
+  caves; 30 blocks = small, 50-80 = medium, >100 feels empty. Favour angled
+  corridors and asymmetry, mix 2-3 materials, and leave intentional cracks,
+  vines, moss and water leaks.
 - **When not to:** strict modern/engineering briefs.
 
 ## 7. Organic / Statue / Terraforming
@@ -160,6 +175,10 @@ Classify a request by **intent** first, then by **style** (`style-atlas.md`):
 - **Design rules:** pick a style (medieval stone arch, steel truss, oriental
   timber); show structural logic (piers, arches, cables); integrate terrain
   ramps; add light rhythm; avoid floating spans.
+- **Bridge details (2026 ref, `CurseForge`):** bottom-slab deck (mobs cannot
+  spawn on bottom slabs at any light level); posts with lanterns no more
+  than ~14 blocks apart; stone arches step up from both piers with
+  upside-down stairs; line both edges with posts, fences and lanterns.
 - **When not to:** isolated small builds.
 
 ## 10. Mini-game / Arena / Adventure
@@ -173,7 +192,8 @@ Classify a request by **intent** first, then by **style** (`style-atlas.md`):
   aesthetics often sacrificed for function; needs playtesting.
 - **Design rules:** define player flow and sightlines; fair teams/spawns;
   cover and verticality; clear landmarks; test with real players; keep
-  playable space readable; layer theme over function.
+  playable space readable; layer theme over function. Common PvP arena
+  footprint in server packs: 75×75 per map (`BreadBuilds` 12-arena pack).
 - **When not to:** pure aesthetic showcase.
 
 ## 11. Pixel Art / Map Art
@@ -189,6 +209,11 @@ Classify a request by **intent** first, then by **style** (`style-atlas.md`):
 - **Design rules:** choose palette before; grid/scale plan; view from the
   intended angle; use map-art tools if on Java; integrate into wall/floor
   with a frame/lighting; avoid dithering noise.
+- **Conversion rules (2026 ref, `mctools.gg`):** bold, simple images with few
+  colours read best — crop close to the subject; turn dithering off for
+  logos/sprites so flat areas stay one block; staircase shading roughly
+  triples the usable map palette; one map = 128×128 blocks (map art is flat,
+  viewed through a filled map; wall pixel art is upright).
 - **When not to:** 3D architecture briefs.
 
 ## 12. Technical / Contraption
@@ -293,6 +318,10 @@ websites/images in one session is not feasible directly. To scale:
 4. Rate-limit and respect robots/terms; store only metadata/thumbnails and
    cite the source URLs.
 
-**Current coverage:** taxonomy 15 intent categories + style atlas 17 styles
-+ 8 web queries + 30 image candidates + 3 vision analyses; next scaling step
+**Current coverage (2026-12-18):** taxonomy 15 intent categories + style
+atlas 31 styles. Sweeps: first pass 14 WebSearch queries (~80 links) + 3
+ImageSearch queries (30 images) + 3 vision analyses; 2026-12-18 pass 95
+SearXNG queries (287 results, 279 unique URLs) → 83 pages selected → 62
+pages fetched/reviewed from 31 domains, 23 of them new vs the first pass
+(full log: `style-research-2026-12.md`). Scaling past manual review still
 needs API keys or a crawler budget.

@@ -220,6 +220,9 @@ def append_proposals(path: Path, query: str, rows: list[dict]) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Style scout: polite search -> cache -> style proposals")
     ap.add_argument("--query", action="append", default=[], help="query (repeatable)")
     ap.add_argument("--auto", action="store_true", help="use built-in intent x style queries")

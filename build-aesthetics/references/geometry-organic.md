@@ -44,6 +44,9 @@ on paper first, then place spans. Never assume 45°: slopes are rational runs
   build the arch ring (2-3 thick) along the arc, fill the spandrels above with
   wall blocks, and add a keystone. Flying buttresses are an arc path plus a
   vertical pier rooted in the ground.
+- **Corbelled arch**: steps in 1 block per course — a 16-wide nave needs
+  7 courses above the springing (`MineSpecs`). Do that sum before fixing the
+  ceiling height, not after the headroom is gone.
 - **Bridge cable**: parabola `y=a(x-h)^2+k`; place the cable per column and
   hang vertical rods every 2-4 blocks. Piers must reach the ground.
 - Balloon/airship hull: ellipse slices in `X` and `Z`; ribs every 4-6 blocks;
@@ -63,7 +66,9 @@ on paper first, then place spans. Never assume 45°: slopes are rational runs
 - **Cliff / rock**: derive per-column heights from `get_heightmap` plus a
   small deterministic noise; place stepped terraces, not a straight box.
   Use retaining walls for buildings cut into the slope; roots/vegetation at
-  the base.
+  the base. Stop each course at a different height — one-block terraces in
+  cobblestone, andesite and stone read as a cliff face; one flat course of
+  stone reads as a wall (`MineSpecs`).
 - **Ruins / broken arches**: delete spans from a full arch table; keep the
   remaining pieces connected to piers or ground.
 

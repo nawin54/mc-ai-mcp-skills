@@ -3,12 +3,26 @@
 Agent playbook for building good-looking Minecraft structures with
 [mc-ai-mcp](https://github.com/nawin54/mc-ai-mcp) `v0.17.0+` (50-tool set:
 44 core tools + 6 opt-in actions). Everything in this bundle is done by
-calling the server's real tools; there are no scripts and no images. On
-`v0.16.0` the 49-tool subset still works, on `v0.15.0` the 44-tool subset, on
-`v0.14.0` the 40-tool subset, and on `v0.12.1` the 30-tool subset — see
-Compatibility below.
+calling the server's real tools; the only script is the optional
+Python-stdlib style research helper (`build-aesthetics/scripts/style_scout.py`).
+No images are bundled. On `v0.16.0` the 49-tool subset still works, on
+`v0.15.0` the 44-tool subset, on `v0.14.0` the 40-tool subset, and on
+`v0.12.1` the 30-tool subset — see Compatibility below.
 
 ## Install
+
+### npx (open skills CLI)
+
+```bash
+npx skills add nawin54/mc-ai-mcp-skills --skill build-aesthetics -g -a qoder -a codex -a claude-code
+```
+
+Or run `npx skills add nawin54/mc-ai-mcp-skills` interactively and pick
+`build-aesthetics` plus your agent. Requires Node.js >= 22.20. Verified
+2026-12-18: `npx skills add nawin54/mc-ai-mcp-skills --list` reports
+`Found 1 skill: build-aesthetics`.
+
+### Manual copy
 
 Copy the `build-aesthetics/` folder into your host's skills directory:
 
@@ -17,6 +31,7 @@ Copy the `build-aesthetics/` folder into your host's skills directory:
 | Qoder | `~/.qoder/skills/build-aesthetics/` |
 | Claude (Code + Desktop) | `~/.claude/skills/build-aesthetics/` |
 | Codex CLI | `$CODEX_HOME/skills/build-aesthetics/` (`~/.codex/skills/...`) |
+| Universal (`.agents`) | `~/.agents/skills/build-aesthetics/` |
 
 The skill activates when a task involves building, decorating, or polishing
 structures with the mc-ai-mcp MCP server (`plan_layout`, `apply_ops`,
@@ -33,21 +48,24 @@ build-aesthetics/
 │   ├── tool-map.md              # all 50 tools grouped by job, key params
 │   ├── qa-gate.md               # final QA gate before reporting done
 │   ├── art-direction.md         # scale/detail, structural plausibility, asymmetry, window plan
-│   ├── style-atlas.md           # 17 Minecraft styles: silhouette, palette, roof, windows, motifs
+│   ├── style-atlas.md           # 31 Minecraft styles: silhouette, palette, roof, windows, motifs, confidence
 │   ├── build-taxonomy.md        # 15 build intents: pros/cons, search matrix, reference rubric
 │   ├── style-scout.md           # auto research loop (SearXNG/API -> proposals -> review)
-│   ├── style-proposals.md       # pending candidates queue from style_scout.py
+│   ├── style-proposals.md       # reviewed candidate queue from style_scout.py
+│   ├── style-research-2026-12.md # 2026-12-18 sweep: 62 sources, outcomes, blocked links
 │   ├── geometry-organic.md      # arbitrary angles, curves, arches, statues, cliffs
 │   ├── ground-attach.md         # foundations, anti-floating checks, exceptions
 │   ├── reference-to-build.md    # screenshots/reference images → voxel plans
 │   ├── real-runs.md             # measured gate numbers, TEST_3 lessons, decision flow
 │   ├── composition.md           # silhouette, massing, sightlines, scale
 │   ├── proportions.md           # vertical stack + plan_layout fit rules
-│   ├── palette.md               # 3–5 base + 1 accent, ready palettes, states
+│   ├── palette.md               # 3–5 base + 1 accent, ready palettes, states, 2026 idioms
 │   ├── depth-layering.md        # relief kit, window frames, roof layering
 │   ├── lighting.md              # rhythm, hiding fixtures, night readability
 │   ├── environment.md           # foundation carve, transition ring, paths, foliage
 │   └── detailing.md             # human-tell pass, entities, vignettes
+├── scripts/
+│   └── style_scout.py           # optional SearXNG/API research helper (Python stdlib)
 └── recipes/
     ├── house.md                 # 15×15 cottage: blockout → verify → detail → polish
     ├── hotel-5f.md              # plan_layout, verified 5-floor fixture numbers

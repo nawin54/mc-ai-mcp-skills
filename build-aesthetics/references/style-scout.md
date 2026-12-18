@@ -13,7 +13,7 @@ Search API for discovery, then fetch only selected pages/thumbnails politely.
    `TAVILY_API_KEY`) with `--provider`.
 3. Caches every response locally (default `G:/mc-ai-mcp-cold/style-scout/cache`
    when G exists, else `~/.cache/mc-ai-mcp/style-scout`; override `--cache`).
-4. Compares result text against the 17 styles in `style-atlas.md`; flags
+4. Compares result text against the 31 styles in `style-atlas.md`; flags
    `novel_hint` when no known style matches.
 5. Appends novel candidates to `references/style-proposals.md` (if
    `--proposals` given) and JSONL (`--out-json`).
