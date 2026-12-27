@@ -5,7 +5,7 @@ description: Playbook for AI agents building Minecraft structures that read as h
 
 # build-aesthetics — make AI builds read as human-built
 
-A build playbook for the mc-ai-mcp server (**50 tools, v0.17.0+**). Humans
+A build playbook for the mc-ai-mcp server (**51 tools, v0.18.0+**). Humans
 build in passes; so do you. Rough massing, verify, detail, polish — never one
 perfect pass from nothing. All rules here were measured on live gates; the
 numbers and tool-choice rationale live in `references/real-runs.md`.
@@ -21,7 +21,7 @@ numbers and tool-choice rationale live in `references/real-runs.md`.
 - Choosing materials, lighting, paths, or foliage around a structure.
 
 Not for: redstone, command blocks, terrain generators, or non-mc-ai-mcp tool
-sets. Only the 50 tools documented in `references/tool-map.md` are real —
+sets. Only the 51 tools documented in `references/tool-map.md` are real —
 never invent a tool.
 
 ## The loop (always in this order)
@@ -156,6 +156,7 @@ never invent a tool.
 
 ## Version notes
 
+- **Skill rules update 2026-12-27 (v34, v0.18.0 lighting QA):** added `scan_light` QA rows in `qa-gate.md` (tall-volume + palette/lighting) and tool-map entry; `scan_light` reports block/sky/effective 0–15 + histogram + dark cells (threshold 8) for a box, with `light_unsupported` on adapters lacking `read_light`. Use it to verify walkable interiors/paths instead of guessing fixture spacing.
 - **Skill rules update 2026-12-20 (v33, Paper A/B feedback):** added
   `art-direction.md` §8 (blank-wall audit on all four sides/rear, exterior
   path/eave lighting, prominent single water focal point + perimeter terrain
@@ -187,7 +188,8 @@ never invent a tool.
   (exterior structural plausibility, entrance/back-door clearance, window
   plan, art direction, furnishing density). Use an art-critic pass (vision
   helper, e.g. Gemini 3.8 Flash medium) when available.
-- **v0.17.0+ (this file) — 50 tools:** v0.16.0's 49 tools plus
+- **v0.18.0+ (this file) — 51 tools:** v0.17.0's 50 tools plus `scan_light` (block/sky/effective light QA; Paper/Fabric/NeoForge block+sky, Bedrock total-only, unsupported adapters return `light_unsupported`).
+- **v0.17.0+ — 50 tools:** v0.16.0's 49 tools plus
   `clear_entities` (remove item drops/XP orbs/trapped mobs in a box; default
   `minecraft:item` + `minecraft:experience_orb`, named preserved unless
   `include_named:true`; Paper embedded reference, broker/other adapters
@@ -231,7 +233,7 @@ never invent a tool.
 | File | Read when |
 |---|---|
 | [references/workflow-loop.md](references/workflow-loop.md) | always — phases, shared numbers, budgets, error recovery, adapter gaps |
-| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 50 tools grouped by job |
+| [references/tool-map.md](references/tool-map.md) | choosing tools or params; all 51 tools grouped by job |
 | [references/qa-gate.md](references/qa-gate.md) | final QA gate before reporting done (seams, bay rhythm, connectivity, cleanup, evidence) |
 | [references/art-direction.md](references/art-direction.md) | art-direction pass: scale/detail, structural plausibility, asymmetry, themed rooms, window plan |
 | [references/style-atlas.md](references/style-atlas.md) | 31 Minecraft architectural styles: silhouette, roof, palette, windows, motifs, lighting, anti-patterns, confidence |

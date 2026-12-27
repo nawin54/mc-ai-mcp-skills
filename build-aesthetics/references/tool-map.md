@@ -1,7 +1,9 @@
-# Tool map — the 50 tools of mc-ai-mcp v0.17.0
+# Tool map — the 51 tools of mc-ai-mcp v0.18.0
 
-Every tool listed here is real and callable in v0.17.0: **44 core tools +
-6 opt-in actions**. v0.17.0 adds `clear_entities` (entity cleanup). v0.16.0 adds the region transforms
+Every tool listed here is real and callable in v0.18.0: **45 core tools +
+6 opt-in actions**. v0.18.0 adds `scan_light` (block/sky/effective light QA;
+Paper/Fabric/NeoForge block+sky, Bedrock total-only, unsupported adapters return
+`light_unsupported`). v0.17.0 adds `clear_entities` (entity cleanup). v0.16.0 adds the region transforms
 (`copy_region`/`paste_clipboard`/`move_region`) and the block-state editor
 (`edit_block_states`/`list_block_states`), and fixes Paper 1.21.9+ NBT via the
 modern `ValueInput/ValueOutput` path. v0.15.0 added
@@ -29,12 +31,13 @@ any write.
 | `get_world_state` | Time of day and weather. | `session_id` |
 | `get_heightmap` | Compact top-down height grid (text). Cheapest site recon. | `session_id`, `region?`, `scale` 8–128 |
 
-## Discovery and read-verify (3)
+## Discovery and read-verify (4)
 
 | Tool | What it does | Key params |
 |---|---|---|
 | `search_registry` | Read-only id catalog (first online adapter). Substring match, paged. No session needed. Paper: block/entity/item/dimension; Bedrock: static best-effort (`registry_search=false`). | `kind` (`block`/`entity`/`item`/`dimension`), `query?` ≤64 chars, `limit` 1–50, `page` |
 | `scan_region` | Compact box scan: top-12 palette (id+count), min/max top height, water/lava flags. Text only. | `session_id`, `box`, `detail` (`palette`/`height`/`both`) |
+| `scan_light` | Light QA scan of a box: block/sky/effective 0–15, min/max/avg + 16-bin histogram per channel, dark cells below threshold (default 8, cap 256) + `dark_total`/`truncated`. Java effective=max(block,sky); Bedrock total-only (`block/sky=null`, box ≤8192 cells). | `session_id`, `box`, `threshold?` 0–15 |
 | `get_block` | Read one block: id plus state properties. `block:null` for air. | `session_id`, `pos` |
 
 ## Deep reads (3) — v0.13.0
@@ -183,7 +186,7 @@ permission.
 | `set_weather` | Weather `clear`/`rain`/`thunder`; optional auto-clear after `duration_s` 1–3600 (best-effort per adapter). | `weather`, `duration_s?` |
 | `play_sound` | Play a namespaced sound id for one player or at block coords — exactly one of `player`/`pos`. | `sound`, `player?` XOR `pos?` |
 
-Count check: 6 + 3 + 3 + 3 + 2 + 2 + 13 + 2 + 2 + 4 + 1 + 2 + 1 + 6 = **50 tools**
-(44 core + 6 opt-in actions). v0.16.0 = 49 tools; v0.15.0 = 44 tools (no region/state tools);
-v0.14.0 = 40; v0.12.1 = 30 (this map minus Deep reads, `build_guide`,
+Count check: 6 + 4 + 3 + 3 + 2 + 2 + 13 + 2 + 2 + 4 + 1 + 2 + 1 + 6 = **51 tools**
+(45 core + 6 opt-in actions). v0.18.0 = 51 tools; v0.17.0 = 50; v0.16.0 = 49; v0.15.0 = 44 tools (no region/state tools);
+v0.14.0 = 40; v0.12.1 = 30 (this map minus Deep/light reads, `build_guide`,
 plan/NBT, region/state, and the actions).
