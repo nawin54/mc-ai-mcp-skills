@@ -101,6 +101,16 @@ never invent a tool.
   piers only (no inward-canted columns), aligned beams/soffits, no unsupported
   raised walkways; blend cracked/polished/mossy surface variants; finish
   exterior silhouette + courtyard core before deep interior detail.
+- **Long-wall + exterior lighting + water + support QA** (`art-direction.md` §8):
+  audit all four sides/rear — no blank wall >15 blocks (engaged columns/
+  pilasters, recessed relief bands, niches, window groups, cornice); exterior
+  path/eave/approach lights at 6–8 spacing (interior glow does not count); one
+  clearly legible water focal basin/fountain (not two thin stripe channels)
+  with layered planting and designed perimeter terrain transitions; no
+  unsupported beam ends/cantilevers above wall tops and no unintended
+  open-to-sky ceiling gaps; side rooms and sanctuary get framed visible
+  doors/arches plus a focal dais/altar/offerings; vary roof silhouette (tiers/
+  cavetto/clerestory/terrace/finial) and keep accent banding restrained.
 - **Room-by-room window plan**: living wings/halls/bedrooms/library get
   windows (double lancet/rose/clerestory); treasury/vault/underground
   armory/occult chamber may stay intentionally dark with real partitions;
@@ -146,6 +156,15 @@ never invent a tool.
 
 ## Version notes
 
+- **Skill rules update 2026-12-20 (v33, Paper A/B feedback):** added
+  `art-direction.md` §8 (blank-wall audit on all four sides/rear, exterior
+  path/eave lighting, prominent single water focal point + perimeter terrain
+  transition, beam/ceiling support from interior views, secondary-room and
+  sanctuary legibility, roof silhouette/accent restraint), matching
+  `qa-gate.md` rows (blank-wall audit, exterior lighting, water/perimeter,
+  beam/ceiling support, secondary-room legibility, roof/accent balance),
+  SKILL.md non-negotiable summary, and style-atlas research-trail calibration
+  from the 2026-12-19/20 blind Paper round.
 - **Skill rules update 2026-12-19 (v32, benchmark calibration):** applied the
   blind A/B paper-round judge feedback: added `art-direction.md` §7 exterior
   parity, dome/drum + sanctuary hierarchy, courtyard eye-level legibility,

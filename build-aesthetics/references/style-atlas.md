@@ -712,3 +712,11 @@ window/opening pattern, and 3 hero motifs. Never mix four styles on one facade.
   drum, striped voussoir arches, courtyard focal point and lighting. The
   lesson is encoded in §19 and `art-direction.md` §7; treat confidence tags as
   starting points and enforce proportions + anti-patterns before detail.
+- **2026-12-19/20 benchmark calibration (v33):** the blind Paper round
+  (Ancient Egyptian temple + sacred pool courtyard, v32 7.65 vs v31 7.33,
+  v32 won 2/3 judges) rewarded monumental pylon/stepped silhouette, facade
+  depth, rich pool/courtyard landscaping and interior detail, while judges
+  flagged long blank side/rear walls, thin two-channel water that read as
+  stripes, sparse exterior path lighting, unsupported beam ends/open ceiling
+  gaps and unclear side-room/sanctuary entries. Lessons generalized into
+  `art-direction.md` §8 and the v33 QA rows (not tied to one style).

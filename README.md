@@ -47,7 +47,7 @@ build-aesthetics/
 │   ├── workflow-loop.md         # phases, shared site numbers, budgets, adapters
 │   ├── tool-map.md              # all 50 tools grouped by job, key params
 │   ├── qa-gate.md               # final QA gate before reporting done
-│   ├── art-direction.md         # scale/detail, structure, asymmetry, window plan, exterior/courtyard/tall-volume QA
+│   ├── art-direction.md         # scale/detail, structure, asymmetry, window plan, exterior/courtyard/tall-volume + long-wall/lighting/water/support QA
 │   ├── style-atlas.md           # 31 Minecraft styles: silhouette, palette, roof, windows, motifs, confidence
 │   ├── build-taxonomy.md        # 15 build intents: pros/cons, search matrix, reference rubric
 │   ├── style-scout.md           # auto research loop (SearXNG/API -> proposals -> review)

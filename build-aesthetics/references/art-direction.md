@@ -143,7 +143,42 @@ Full blocks alone read as random block placement. Layer:
   courtyard core before deep interior furnishing; then return to interior
   detail. Never trade a flat exterior for interior richness.
 
-## 8. Art-critic pass
+## 8. Long-wall articulation, exterior lighting, water features & support QA (v33 calibration)
+
+Derived from the 2026-12-19/20 blind Paper round (Ancient Egyptian temple
+brief; v32 judged 7.65 vs v31 7.33). Apply to every style:
+
+- **No blank perimeter walls:** after massing, audit all four sides and the
+  rear. A long wall (>15 blocks) needs rhythm: engaged columns/pilasters,
+  recessed relief bands, niches, window groups, stepped parapets or a strong
+  cornice. Front-only detailing is a fail — side/rear views must carry the
+  same visual budget as the entrance.
+- **Exterior path/eave lighting:** warm interior light does not count as
+  exterior lighting. Add path/kerb/column lanterns or braziers at 6–8 block
+  spacing, under-eave lights and approach bollards so the processional route
+  and courtyard stay legible in exterior views.
+- **Water feature & courtyard prominence:** make one unmistakable water focal
+  point (large reflecting basin/pool or fountain) rather than two thin
+  channels that read as stripes from aerial views. Frame it with kerbs,
+  processional paving, layered palms/reeds/planting and a shaded colonnade;
+  add perimeter terrain transitions (sand/gravel/slabs/planting) so stone
+  walls meet grass through a designed edge, not an abrupt cut.
+- **Beam/ceiling support:** no unsupported beam ends or cantilevers above
+  interior wall tops — cap, bracket or corbel every projecting member. No
+  wide open-to-sky gaps where a ceiling/roof is intended (deliberate light
+  wells/slots must read as designed features); verify from interior N/S/E/W
+  views.
+- **Secondary room & sanctuary legibility:** give side chapels/offering
+  rooms/priest rooms clearly framed doors or arches visible from the main
+  approach, and give the sanctuary a strong focal entrance, dais, altar and
+  visible offerings. Do not hide programmed rooms behind blank walls.
+- **Roof silhouette & accent restraint:** vary the roofline with stepped
+  tiers, cavetto cornices, clerestory/terrace massing or a focal finial
+  instead of a monolithic rectangular block; use bold accent banding
+  (terracotta/red/gold) as an accent balanced with transitional stone tones,
+  not as the dominant facade colour.
+
+## 9. Art-critic pass
 
 When a vision-capable helper or art critic is available (for example Gemini
 3.8 Flash at medium effort), capture before/after views and ask for a short
@@ -174,3 +209,9 @@ variation, theme. Fix the top 3 mismatches before the final report.
 - [ ] Vertical piers/columns only (no inward-canted columns); beams/soffits aligned; no unsupported raised walkways outside the courtyard
 - [ ] Surface variation blended across large walls (cracked/polished/mossy variants); perimeter bays not a repeated stamp
 - [ ] Time-box order followed: exterior silhouette + courtyard core finished before deep interior furnishing
+- [ ] All four sides/rear audited: long walls have engaged columns/relief bands/niches/cornice; no blank rear expanse
+- [ ] Exterior path/eave/approach lighting present at 6–8 spacing (interior glow not the only light)
+- [ ] One prominent water focal point readable from aerial + approach (not thin stripes); layered planting + perimeter terrain transition
+- [ ] No unsupported beam ends/cantilevers above interior wall tops; no unintended open-to-sky ceiling gaps
+- [ ] Side/secondary rooms legible via framed doors/arches from main approach; sanctuary has focal entrance/dais/offerings
+- [ ] Roof silhouette varied (tiers/cavetto/clerestory/terrace/finial); accent banding restrained against base stone
